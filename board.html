@@ -617,10 +617,12 @@ const counts=m=>({done:m.tasks.filter(t=>S.prog[t.id]).length,tot:m.tasks.length
 
 /* ---------- Aufgaben-Karten ---------- */
 let RID=0;
+/* Antworten und Zeilen bei jedem Aufbau neu mischen, damit die Reihenfolge nichts verrät */
+function perm(n){const id=[...Array(n).keys()];if(n<3)return shuffle(id);let r;do{r=shuffle(id)}while(r.every((x,k)=>x===k));return r}
 function partHTML(p,i,uid){
   const n=uid+'-'+i;let c='';
-  if(p.t==='mc') c=`<div class="mcg" data-i="${i}">${p.opts.map((o,j)=>`<label><input type="radio" name="${n}" value="${j}"><span>${j+1}&nbsp; ${o}</span></label>`).join('')}</div>`;
-  if(p.t==='match') c=`<div class="tw"><table class="tbl mt-tbl"><tbody>${p.items.map((it,j)=>`<tr><td>${it[0]}</td><td><select class="msel" data-i="${i}" data-j="${j}" aria-label="Zuordnung ${j+1}"><option value="">–</option>${p.opts.map((o,m)=>`<option value="${m}">${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
+  if(p.t==='mc') c=`<div class="mcg" data-i="${i}">${perm(p.opts.length).map((j,k)=>`<label><input type="radio" name="${n}" value="${j}"><span>${k+1}&nbsp; ${p.opts[j]}</span></label>`).join('')}</div>`;
+  if(p.t==='match') c=`<div class="tw"><table class="tbl mt-tbl"><tbody>${perm(p.items.length).map((j,k)=>[p.items[j],j,k]).map(([it,j,k])=>`<tr><td>${it[0]}</td><td><select class="msel" data-i="${i}" data-j="${j}" aria-label="Zuordnung ${k+1}"><option value="">–</option>${p.opts.map((o,m)=>`<option value="${m}">${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
   if(p.t==='num') c=`<div class="inrow"><input class="nin" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"></div>`;
   if(p.t==='ratio') c=`<div class="inrow"><input class="nin r" data-i="${i}" data-k="a" inputmode="numeric" aria-label="a" placeholder="a"> : <input class="nin r" data-i="${i}" data-k="b" inputmode="numeric" aria-label="n" placeholder="n"></div>`;
   if(p.t==='text') c=`<textarea aria-label="Deine Antwort" placeholder="Deine Antwort (optional) …"></textarea>`;
