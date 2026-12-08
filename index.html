@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<title>KA Bernauer Lern-App</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light">
+<style>
+/* Layout: Sparbank-Lern-App wie die LF-7-Vorlage – Seitenleiste mit Themen, blaues Banner, „Lernen & Merken“ und „Aufgaben zum Üben“ je Thema */
+:root{color-scheme:light;
+  --bg:#d3ebfa; --card:#fff; --ink:#1b2433; --muted:#5b6678; --line:#d3e0f0;
+  --brand:#1659a8; --navy:#0c2d5e; --sky:#cfe3f8; --brand-ink:#fff; --brand-soft:#fff0c2;
+  --ok:#0f6b30; --ok-bg:#a3dfb6; --bad:#5e0b0b; --bad-bg:#ee7f78; --warn:#8a5a00; --warn-bg:#ffd9a8;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.05);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden],.hide{display:none!important}
+html{background:var(--bg)}
+body{margin:0;font:16px/1.55 var(--font);color:var(--ink);background:var(--bg)}
+a,a:visited{color:var(--brand)}
+input[type=radio],input[type=checkbox]{accent-color:var(--brand)}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:#fff;box-shadow:2px 0 12px rgba(12,45,94,.08);border-top:5px solid var(--brand);padding:18px 12px;padding-left:max(12px,env(safe-area-inset-left,0px))}
+nav.side a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px}
+nav.side a:hover{background:var(--brand-soft)}
+nav.side a.act{background:linear-gradient(90deg,var(--brand),#2a73c7);color:var(--brand-ink);font-weight:600;box-shadow:0 2px 6px rgba(22,89,168,.3)}
+nav.side a .pg{font-size:11.5px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+nav.side a.brand{display:block;padding:6px 10px 10px;margin:0 0 4px;background:#fff}
+nav.side a.brand img{display:block;width:150px;max-width:100%;height:auto}
+nav.side .ttl{color:var(--navy);padding:8px 10px;margin:0 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px;font-weight:700;line-height:1.3}
+nav.side .ttl small{display:block;color:var(--brand);font-weight:600;letter-spacing:.02em;font-size:12px;margin-top:2px}
+main{min-width:0;width:100%;max-width:1000px;padding-block:26px 80px;padding-left:max(16px,env(safe-area-inset-left,0px),min(4vw,44px));padding-right:max(16px,env(safe-area-inset-right,0px),min(4vw,44px))}
+.hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 22px;padding:20px 24px;border-radius:16px;color:#fff;background:linear-gradient(120deg,var(--navy) 0%,var(--brand) 70%,#2f7fd6 100%);box-shadow:0 6px 18px rgba(12,45,94,.25)}
+.hero::before,.hero::after{content:"";position:absolute;right:-30px;top:-40px;width:34px;height:260px;background:rgba(255,255,255,.12);transform:rotate(38deg);pointer-events:none}
+.hero::after{right:20px;background:rgba(255,255,255,.08)}
+.hero h2{color:#fff;margin:0 0 4px;font-size:27px;line-height:1.2;text-wrap:balance}
+.hero p{color:#d7e8fb;margin:0}
+.hero-logo{height:64px;width:auto;background:#fff;border-radius:12px;padding:8px 12px;position:relative;z-index:1}
+.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 10px;font-weight:700;color:var(--brand);border-bottom:2px solid var(--sky);padding-bottom:4px}
+h3{margin:0 0 8px;font-size:18px;color:var(--navy);text-wrap:balance}
+h4{margin:14px 0 6px;font-size:15.5px;color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sky);border-radius:var(--radius);padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow);overflow-x:auto}
+.card p{margin:8px 0}
+.src{color:var(--muted);font-size:13px;margin:-4px 0 8px!important}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:2px 0}
+code{font-family:var(--mono);font-size:.92em}
+.merke{border-left:5px solid var(--brand);background:var(--brand-soft);border-radius:8px;padding:10px 14px;margin:12px 0}
+.box{border-left:5px solid #7fb1e6;background:#eef5fd;border-radius:8px;padding:10px 14px;margin:12px 0}
+.box.merke{border-left-color:var(--brand);background:var(--brand-soft)}
+.situ{background:#eef5fd;border-radius:8px;padding:10px 14px;margin:8px 0 12px}
+.situ b:first-child{display:block;color:var(--navy);margin-bottom:2px}
+.formula{font-family:var(--mono);background:var(--brand-soft);padding:6px 10px;border-radius:8px;margin:6px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px;width:fit-content;max-width:100%}
+.tw{overflow-x:auto;margin:8px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--brand-soft)}
+.num{font-variant-numeric:tabular-nums;text-align:right!important;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding-left:0!important}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:9px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+
+/* Aufgaben */
+.task{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 16px;box-shadow:var(--shadow);overflow:hidden}
+.task>header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 16px;background:linear-gradient(90deg,var(--brand-soft),var(--card));border-bottom:1px solid var(--line)}
+.task>header b{font-size:15.5px;color:var(--navy)}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.mb{border-color:#e0b94f;color:var(--warn)}
+.badge.done{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.task .tb{padding:14px 16px;overflow-x:auto}
+.task .tb>p{margin:0 0 8px}
+.qp{margin:12px 0 4px;padding-top:10px;border-top:1px dashed var(--line)}
+.qp:first-of-type{border-top:0;padding-top:0}
+.qp .q{font-weight:600;margin-bottom:6px;color:var(--navy)}
+.task footer{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px}
+button:hover{border-color:var(--brand)}
+button.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+button.sm{padding:3px 10px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+input.nin{width:140px;max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+input.nin.r{width:64px;text-align:center}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-bg)}
+input.bad,select.bad{border-color:var(--bad);background:var(--bad-bg)}
+textarea{width:100%;min-height:80px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff;resize:vertical}
+.inrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mcg label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.mcg label:hover{background:var(--brand-soft)}
+.mcg input{margin-top:5px;flex:0 0 auto}
+.mcg.ok{outline:2px solid var(--ok);border-radius:8px}
+.mcg.bad{outline:2px solid var(--bad);border-radius:8px}
+.mt-tbl td:last-child{width:46%}
+.mt-tbl select{width:100%}
+.fb{padding:0 16px 12px;font-size:15px}
+.fb:empty{display:none}
+.fb .res{padding:8px 12px;border-radius:8px}
+.fb .res.good{background:var(--ok-bg);color:var(--ok)}
+.fb .res.part{background:var(--warn-bg);color:var(--warn)}
+.fb .res.nope{background:var(--bad-bg);color:var(--bad)}
+.sol{margin:0 16px 14px;padding:10px 14px;border:1px solid var(--ok);border-radius:8px;background:#e6f6eb;overflow-x:auto}
+.sol .sp{margin:6px 0}
+.sol .sp>i{color:var(--muted)}
+
+/* Überblick, Fortschritt */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink)!important;margin:0}
+.tile:hover{border-top-color:var(--brand)}
+.tile h3{font-size:18px}
+.tile p{color:var(--muted);font-size:14.5px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar.big{height:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#4aa0f0)}
+.muted{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.st0{background:var(--line);color:var(--muted)} .pill.st1{background:var(--warn-bg);color:var(--warn)} .pill.st2{background:var(--ok-bg);color:var(--ok)}
+.mix-top{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.mix-top label{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.score{font-size:20px;font-weight:700}
+.check{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.check input{margin-top:5px;width:17px;height:17px;flex:0 0 auto}
+
+/* Schwedenrätsel & Karteikarten */
+.wsw{overflow-x:auto;margin:8px 0}
+.ws{display:grid;grid-template-columns:repeat(20,var(--cell));gap:2px;--cell:28px;width:max-content}
+.ws button{width:var(--cell);height:var(--cell);padding:0;border:0;border-radius:4px;background:#eef5fd;color:var(--ink);font-family:var(--mono);font-size:14px;font-weight:600;line-height:1}
+.ws button.sel{background:#ffd54f}
+.ws button.f{background:var(--ok-bg)}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.found b{width:100%}
+.found span{background:var(--ok-bg);color:var(--ok);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600}
+.found span.miss{background:var(--line);color:var(--muted)}
+.flash{border:1px solid var(--line);border-radius:12px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;margin:10px 0;background:#fbfdff}
+.flash .term{font-size:21px;font-weight:700;color:var(--navy)}
+.flash small{color:var(--muted);margin-bottom:6px}
+.wsfb{font-weight:600;font-size:14.5px}
+.wsfb.good{color:var(--ok)} .wsfb.bad{color:var(--bad)}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  nav.side{position:sticky;top:0;z-index:5;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));border-top:0;border-bottom:3px solid var(--brand);white-space:nowrap}
+  nav.side a.brand,nav.side .ttl{display:none}
+  nav.side a{flex:0 0 auto}
+  .hero{padding:16px}.hero-logo{height:48px}
+  .hero h2{font-size:23px}
+  main{padding-top:16px}
+  .ws{--cell:clamp(15px,calc((100vw - 90px)/20),28px)}
+  .ws button{font-size:calc(var(--cell)*.5)}
+  .mt-tbl td{display:block;width:auto!important;border:0;padding:4px 0}
+  .mt-tbl tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+}
+@media print{nav.side,.task footer,button{display:none!important}.app{display:block}body{background:#fff;color:#000}.card,.task{box-shadow:none}}
+</style>
+
+<div class="app">
+<nav class="side" id="nav" aria-label="Themen"></nav>
+<main id="main"></main>
+</div>
+
+<script>
+const LOGO='data:image/png;base64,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';
+/* ---------- Helfer ---------- */
+const r2=x=>Math.sign(x)*Math.round(Math.abs(x)*100+1e-7)/100;
+const eur=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const de=(x,d=2)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function parseNum(s){
+  s=String(s).replace(/[€%\s]/g,'').replace('−','-');
+  if(!s) return NaN;
+  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  return parseFloat(s);
+}
+function d360(a,b){
+  let [d1,m1,y1]=a.split('.').map(Number),[d2,m2,y2]=b.split('.').map(Number);
+  d1=Math.min(d1,30);d2=Math.min(d2,30);
+  return (y2-y1)*360+(m2-m1)*30+(d2-d1);
+}
+const tbl=(head,rows,numCols=[])=>'<div class="tw"><table class="tbl"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(numCols.includes(i)?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+
+/* ---------- Helfer für Zuordnungen ---------- */
+/* mx: Zuordnungs-Teil, die Lösung (Tabelle) wird automatisch erzeugt */
+const mx=(q,opts,items,extra)=>({t:'match',q,opts,items,ex:tbl(['','Richtig'],items.map(([s,i])=>[s,'<b>'+opts[i]+'</b>']))+(extra?'<p>'+extra+'</p>':'')});
+const mc=(q,opts,a,ex)=>({t:'mc',q,opts,a,ex:ex||('Richtig: <b>'+opts[a]+'</b>')});
+const tx=(q,sol)=>({t:'text',q,sol});
+
+/* ---------- Grundrechte: die 12 Rechte vom Arbeitsblatt ---------- */
+const GR=['Menschenwürde','Allgemeine Handlungsfreiheit','Recht auf Leben und körperliche Unversehrtheit','Gleichheit vor dem Gesetz','Religionsfreiheit','Meinungsfreiheit','Versammlungsfreiheit','Vereinigungsfreiheit','Brief-, Post- und Fernmeldegeheimnis','Unversehrtheit der Wohnung','Recht auf Eigentum','Recht auf Asyl'];
+const GR_POOL=[
+ ['Die Polizei durchsucht ohne richterlichen Beschluss deine Wohnung.',9],
+ ['Im Rathaus sollen Frauen für dieselbe Arbeit weniger verdienen als Männer.',3],
+ ['Eine Schülerin trägt aus religiösen Gründen ein Kopftuch.',4],
+ ['Du gründest mit Freunden einen Fußballverein.',7],
+ ['Eine Bloggerin kritisiert öffentlich die Bundesregierung.',5],
+ ['Der Staat liest heimlich deine Chatnachrichten mit.',8],
+ ['Ein Mann wird in seinem Heimatland wegen seiner politischen Meinung verfolgt und bittet in Deutschland um Schutz.',11],
+ ['Du vererbst dein Haus an deine Kinder.',10],
+ ['Du entscheidest selbst, welches Hobby du in deiner Freizeit ausübst.',1],
+ ['Ein Häftling darf im Gefängnis nicht gedemütigt oder misshandelt werden.',0],
+ ['Ärzte dürfen dich nicht gegen deinen Willen operieren.',2],
+ ['Schülerinnen und Schüler demonstrieren friedlich für mehr Klimaschutz.',6],
+ ['Eine Behörde lehnt eine Bewerberin wegen ihrer Hautfarbe ab.',3],
+ ['Ein Journalist deckt in einer Zeitung einen Skandal auf.',5],
+ ['Beschäftigte treten einer Gewerkschaft bei.',7],
+ ['Eine muslimische Gemeinde baut eine Moschee.',4],
+ ['Die Post darf deine Pakete nicht öffnen, um nachzusehen, was drin ist.',8],
+ ['Die Stadt braucht dein Grundstück für eine Straße. Das geht nur per Gesetz und gegen Entschädigung.',10],
+ ['Der Staat muss Menschen vor einem gewalttätigen Angriff schützen.',2],
+ ['Niemand darf wie eine Ware behandelt werden, zum Beispiel durch Menschenhandel.',0],
+ ['Du färbst dir die Haare grün.',1],
+ ['Die Polizei hört ohne richterliche Erlaubnis deine Telefonate ab.',8],
+ ['Ein Verein lädt zu einer friedlichen Kundgebung vor dem Landtag ein.',6],
+ ['Eine Frau flieht vor Verfolgung wegen ihrer Religion und beantragt in Deutschland Schutz.',11]];
+
+/* ---------- Migration: Push/Pull ---------- */
+const PP=['Push-Faktor','Pull-Faktor'];
+const PP_POOL=[
+ ['Krieg oder Bürgerkrieg im Heimatland',0],['Politische Verfolgung',0],['Armut und Hunger',0],['Hohe Arbeitslosigkeit',0],
+ ['Dürre und Missernten durch den Klimawandel',0],['Naturkatastrophen wie Erdbeben oder Überschwemmungen',0],['Diskriminierung wegen Religion oder Herkunft',0],
+ ['Schlechte Gesundheitsversorgung',0],['Fehlende Schulen und Ausbildungsplätze',0],['Korruption und Willkür des Staates',0],['Keine Zukunftsperspektive für junge Menschen',0],['Zerstörte Umwelt, verschmutztes Wasser',0],
+ ['Frieden und Sicherheit',1],['Freie Arbeitsplätze, Fachkräfte werden gesucht',1],['Höhere Löhne',1],['Demokratie und Meinungsfreiheit',1],
+ ['Gute Schulen und Universitäten',1],['Gute medizinische Versorgung',1],['Familie oder Freunde leben schon dort',1],['Soziale Absicherung',1],
+ ['Religionsfreiheit',1],['Asylrecht für politisch Verfolgte',1],['Stabile Wirtschaft',1],['Partnerin oder Partner lebt dort',1]];
+
+/* ---------- Wiedervereinigung: Zeitleiste ---------- */
+const WV=[
+ ['7. Mai 1989','Wahlbetrug bei den Kommunalwahlen in der DDR wird aufgedeckt'],
+ ['7. Oktober 1989','Die DDR feiert ihren 40. Jahrestag, Gorbatschow fordert Reformen'],
+ ['18. Oktober 1989','Erich Honecker tritt zurück, Nachfolger wird Egon Krenz'],
+ ['9. November 1989','Mauerfall nach Schabowskis Pressekonferenz'],
+ ['28. November 1989','Helmut Kohl stellt sein Zehn-Punkte-Programm vor'],
+ ['10. Februar 1990','Kohl trifft Gorbatschow in Moskau'],
+ ['18. März 1990','Erste freie Volkskammerwahl in der DDR'],
+ ['1. Juli 1990','Währungs-, Wirtschafts- und Sozialunion tritt in Kraft'],
+ ['12. September 1990','Zwei-plus-Vier-Vertrag wird in Moskau unterzeichnet'],
+ ['3. Oktober 1990','Einigungsvertrag tritt in Kraft: Tag der Deutschen Einheit']];
+
+/* ---------- Zufallsaufgaben ---------- */
+function genGR(){
+  const sel=[],used=new Set();
+  for(const s of shuffle(GR_POOL)){if(sel.length<6&&!used.has(s[1])){sel.push(s);used.add(s[1])}}
+  return {situation:'<b>Ausgangslage</b>Welches Grundrecht schützt die Person hier? Bei jedem Klick auf „↻ Neue Aufgabe“ kommen andere Fälle.',
+   parts:[mx('Ordne jedem Fall das passende Grundrecht zu.',GR,sel)]};
+}
+function genPP(){
+  const push=shuffle(PP_POOL.filter(x=>x[1]===0)).slice(0,4),pull=shuffle(PP_POOL.filter(x=>x[1]===1)).slice(0,4);
+  return {situation:'<b>Ausgangslage</b>Push-Faktoren drücken Menschen aus ihrem Herkunftsland weg. Pull-Faktoren ziehen sie in ein Zielland.',
+   parts:[mx('Push- oder Pull-Faktor?',PP,shuffle([...push,...pull]),'Push = Gründe im Herkunftsland (weg von). Pull = Anreize im Zielland (hin zu).')]};
+}
+function genWV(){
+  const sel=shuffle(WV).slice(0,5),opts=WV.map(x=>x[0]);
+  return {situation:'<b>Ausgangslage</b>Wann war das? Bei jedem Klick auf „↻ Neue Aufgabe“ kommen andere Ereignisse.',
+   parts:[mx('Ordne jedem Ereignis das Datum zu.',opts,sel.map(e=>[e[1],opts.indexOf(e[0])]))]};
+}
+const GENS={
+  'Grundrechte':[{id:'gen-gr',kind:'ex',src:'Eigene Zufallsaufgabe zu Die Grundrechte Teil 2.pdf, Aufgabe 3',title:'Welches Grundrecht ist betroffen?',gen:genGR}],
+  'Migration':[{id:'gen-pp',kind:'ex',src:'Eigene Zufallsaufgabe zu Migration und ihre Ursachen neu.pdf, S. 2, Aufgabe 3',title:'Push oder Pull?',gen:genPP}],
+  'Wiedervereinigung':[{id:'gen-wv',kind:'ex',src:'Eigene Zufallsaufgabe zu Wiedervereinigung Meilensteine.pdf, S. 1–4',title:'Wann war das?',gen:genWV}]
+};
+
+/* ---------- Inhalte ---------- */
+const COLS=[
+{title:'Start',sub:'',cards:[
+ {id:'check',kind:'learn',title:'Klausur-Check',checklist:[
+  'Die wichtigsten Grundrechte nennen und von erfundenen „Rechten“ unterscheiden',
+  'Beispiele dem passenden Grundrecht zuordnen',
+  'Drei Grundrechte auswählen, die mir am wichtigsten sind, und begründen',
+  'Globalisierung definieren, mit Ursachen und Bereichen (Wirtschaft, Politik, Umwelt, Kultur)',
+  'Die Folgen der Reise einer Jeans erläutern',
+  'Vor- und Nachteile der Globalisierung erläutern und Beispiele nennen',
+  'Migration und die Begriffe aus dem Wortfeld definieren',
+  'Push- und Pull-Faktoren erklären und Gründe für Migration zuordnen',
+  'Die Meilensteine der Wiedervereinigung 1989/90 mit Datum kennen',
+  'Die neun Fragen zum Text „Meilensteine auf dem Weg zur Wiedervereinigung“ beantworten']}
+]},
+
+/* ===================== GRUNDRECHTE ===================== */
+{title:'Grundrechte',sub:'Die wichtigsten Grundrechte, Beispiele, echte und erfundene Rechte',cards:[
+ {id:'gr-was',kind:'learn',title:'Was sind Grundrechte?',src:'Eigene Erklärung zu Die Grundrechte Teil 1.pdf',
+  body:`<p>Grundrechte sind die <b>wichtigsten Rechte jedes Menschen</b> gegenüber dem Staat. Sie stehen ganz am Anfang des <b>Grundgesetzes</b>, der Verfassung der Bundesrepublik Deutschland.</p>
+  <ul><li><b>Schutz vor dem Staat:</b> Der Staat darf nicht einfach in deine Freiheit eingreifen (Abwehrrechte).</li>
+  <li><b>Schutz durch den Staat:</b> Der Staat muss dich auch schützen, zum Beispiel vor Gewalt.</li>
+  <li><b>Gelten für alle drei Gewalten:</b> Parlament (Gesetze), Regierung und Verwaltung, Gerichte.</li>
+  <li>Wer sich vom Staat in seinen Grundrechten verletzt fühlt, kann <b>Verfassungsbeschwerde</b> beim <b>Bundesverfassungsgericht</b> einlegen.</li></ul>
+  <div class="box merke"><b>Merke:</b> Die <b>Menschenwürde</b> steht an erster Stelle: „Die Würde des Menschen ist unantastbar.“ Sie ist die Grundlage aller anderen Grundrechte.</div>
+  <div class="box"><b>Menschenrechte und Bürgerrechte:</b> Die meisten Grundrechte gelten für <b>jeden Menschen</b> in Deutschland („Jeder hat das Recht …“). Einige gelten nur für <b>Deutsche</b> („Alle Deutschen haben das Recht …“), zum Beispiel die Versammlungs- und die Vereinigungsfreiheit.</div>`},
+ {id:'gr-liste',kind:'learn',title:'Die 12 Grundrechte vom Arbeitsblatt',src:'Die Grundrechte Teil 1.pdf, Aufgabe 1 und Teil 2.pdf, Aufgabe 3',
+  body:tbl(['Grundrecht','Was es bedeutet','Beispiel vom Blatt'],[
+   ['Menschenwürde','Jeder Mensch ist gleich viel wert. Der Staat muss die Würde achten und schützen.','Verbot von Folter'],
+   ['Allgemeine Handlungsfreiheit','Du darfst tun und lassen, was du willst, solange du anderen nicht schadest (freie Entfaltung der Persönlichkeit).','Wahl der Kleidung nach eigenen Vorlieben'],
+   ['Recht auf Leben und körperliche Unversehrtheit','Niemand darf dich töten oder verletzen. Der Staat muss dein Leben schützen.','Schutz durch den Staat bei akuter Bedrohung (z. B. Terrorgefahr)'],
+   ['Gleichheit vor dem Gesetz','Alle Menschen werden vom Staat gleich behandelt. Männer und Frauen sind gleichberechtigt. Niemand darf z. B. wegen Herkunft, Glauben oder Behinderung benachteiligt werden.','Frauen und Männer haben gleiche Rechte'],
+   ['Religionsfreiheit','Du darfst glauben, was du willst, und deinen Glauben ausüben, oder gar keinen Glauben haben.','Recht auf Gebet in der Öffentlichkeit'],
+   ['Meinungsfreiheit','Du darfst deine Meinung frei sagen, schreiben und verbreiten. Dazu gehört die Pressefreiheit.','Veröffentlichung von Artikeln in Zeitungen'],
+   ['Versammlungsfreiheit','Man darf sich friedlich und ohne Waffen versammeln, zum Beispiel zu einer Demonstration.','Teilnahme an Demonstrationen für Menschenrechte'],
+   ['Vereinigungsfreiheit','Man darf Vereine, Parteien und Gewerkschaften gründen und ihnen beitreten.','Mitgliedschaft in Gewerkschaften'],
+   ['Brief-, Post- und Fernmeldegeheimnis','Briefe, Pakete, Telefonate und Nachrichten sind privat. Der Staat darf sie nicht einfach öffnen oder mithören.','Briefe dürfen nicht heimlich geöffnet werden'],
+   ['Unversehrtheit der Wohnung','Deine Wohnung ist geschützt. Für Durchsuchungen braucht es grundsätzlich eine richterliche Anordnung.','Keine Kameraüberwachung im privaten Wohnraum'],
+   ['Recht auf Eigentum','Was dir gehört, darfst du nutzen, verkaufen und vererben. Aber: „Eigentum verpflichtet“, es soll auch der Allgemeinheit dienen.','Du kannst über dein Geld frei verfügen'],
+   ['Recht auf Asyl','Politisch Verfolgte erhalten in Deutschland Schutz.','Schutz bei politischer Verfolgung im Heimatland']])+
+  '<p class="muted" style="font-size:14px">Im Grundgesetz heißt es „Unverletzlichkeit der Wohnung“, auf dem Blatt steht „Unversehrtheit der Wohnung“. Gemeint ist dasselbe.</p>'},
+ {id:'gr-fake',kind:'learn',title:'Echt oder erfunden?',src:'Die Grundrechte Teil 1.pdf, Aufgabe 1 (Auswahlliste)',
+  body:`<p>In der Auswahlliste auf dem Blatt stehen <b>12 Begriffe</b>. Nur <b>6</b> davon sind echte Grundrechte und gehören in die leeren Zeilen. Die anderen 6 klingen gut, stehen aber <b>nicht</b> als Grundrecht im Grundgesetz.</p>`+
+  tbl(['✔ Echtes Grundrecht (in die Liste)','✘ Kein Grundrecht (Ablenker)'],[
+   ['Menschenwürde','Recht auf eine intakte Umwelt'],['Meinungsfreiheit','Recht auf Erholung und Entfaltung'],['Religionsfreiheit','Recht auf Gesundheitsvorsorge'],
+   ['Unversehrtheit der Wohnung','Recht auf sichere häusliche Umgebung'],['Recht auf Eigentum','Recht auf Zugang zu digitalen Diensten'],['Recht auf Asyl','Recht auf Zugang zu grundlegenden Kommunikationsnetzen']])+
+  `<div class="box"><b>Fallstrick Umwelt:</b> Der Schutz der Umwelt steht zwar im Grundgesetz, aber als <b>Staatsziel</b>: Der Staat soll die Umwelt schützen. Ein einklagbares Grundrecht auf eine intakte Umwelt ist das nicht.</div>
+  <div class="box merke"><b>Eselsbrücke:</b> Die echten Grundrechte schützen deine <b>Freiheit</b> und <b>Gleichheit</b>. Die Ablenker klingen nach Leistungen, die der Staat dir „liefern“ soll (Internet, Erholung, Gesundheitsvorsorge).</div>`},
+
+ {id:'gr-ue1',kind:'ex',title:'Echtes Grundrecht oder nicht?',src:'Die Grundrechte Teil 1.pdf, Aufgabe 1',
+  parts:[mx('Welche Begriffe aus der Auswahlliste gehören in die Liste der Grundrechte?',['Echtes Grundrecht','Kein Grundrecht'],
+   [['Meinungsfreiheit',0],['Menschenwürde',0],['Recht auf Asyl',0],['Recht auf Eigentum',0],['Recht auf eine intakte Umwelt',1],['Recht auf Erholung und Entfaltung',1],['Recht auf Gesundheitsvorsorge',1],['Recht auf sichere häusliche Umgebung',1],['Recht auf Zugang zu digitalen Diensten',1],['Recht auf Zugang zu grundlegenden Kommunikationsnetzen',1],['Religionsfreiheit',0],['Unversehrtheit der Wohnung',0]],
+   'Die vollständige Liste hat 12 Grundrechte: die 6 vorgegebenen plus Menschenwürde, Meinungsfreiheit, Religionsfreiheit, Unversehrtheit der Wohnung, Recht auf Eigentum und Recht auf Asyl.')]},
+ {id:'gr-ue3',kind:'ex',title:'Beispiele dem Grundrecht zuordnen',src:'Die Grundrechte Teil 2.pdf, Aufgabe 3',
+  parts:[mx('Ordne jedes Beispiel dem passenden Grundrecht zu. Jedes Grundrecht kommt genau einmal vor.',GR,
+   [['Schutz durch den Staat bei akuter Bedrohung (z. B. Terrorgefahr)',2],['Veröffentlichung von Artikeln in Zeitungen',5],['Mitgliedschaft in Gewerkschaften',7],['Briefe dürfen nicht heimlich geöffnet werden',8],['Verbot von Folter',0],['Du kannst über dein Geld frei verfügen',10],['Wahl der Kleidung nach eigenen Vorlieben',1],['Recht auf Gebet in der Öffentlichkeit',4],['Schutz bei politischer Verfolgung im Heimatland',11],['Keine Kameraüberwachung im privaten Wohnraum',9],['Frauen und Männer haben gleiche Rechte',3],['Teilnahme an Demonstrationen für Menschenrechte',6]],
+   'Folter verletzt auch die körperliche Unversehrtheit. Weil jedes Recht nur einmal vorkommt und die Terrorgefahr schon dort steht, gehört Folter hier zur Menschenwürde.')]},
+ {id:'gr-ue4',kind:'ex',title:'Die drei wichtigsten Grundrechte',src:'Die Grundrechte Teil 2.pdf, Aufgabe 4',
+  parts:[tx('Welche drei Grundrechte sind aus deiner Sicht die wichtigsten? Wähle drei aus und begründe.',
+   `Hier gibt es keine einzig richtige Lösung. Es zählt die <b>Begründung</b>. Ein Beispiel:`+tbl(['Grundrecht','Begründung'],[
+    ['Menschenwürde','Sie ist die Grundlage aller anderen Rechte. Ohne sie dürfte der Staat Menschen foltern oder erniedrigen.'],
+    ['Meinungsfreiheit','Ohne sie gibt es keine Demokratie: Man könnte die Regierung nicht kritisieren, und die Presse könnte Missstände nicht aufdecken.'],
+    ['Gleichheit vor dem Gesetz','Niemand darf wegen Geschlecht, Herkunft oder Glauben benachteiligt werden. Das ist die Voraussetzung für ein faires Zusammenleben.']])+
+   `<p>Tipp für die Klassenarbeit: Begründe jedes Recht mit <b>was es schützt</b> und <b>was ohne es passieren würde</b>, am besten mit einem Beispiel.</p>`)]},
+ {id:'gr-ue5',kind:'ex',title:'Grundwissen Grundrechte',src:'Eigene Übung zu Die Grundrechte Teil 1.pdf und Teil 2.pdf',
+  parts:[
+   mc('Wo stehen die Grundrechte?',['Im Grundgesetz, gleich am Anfang','Im Bürgerlichen Gesetzbuch','In der Charta der Vereinten Nationen','In der Schulordnung'],0),
+   mc('Wovor schützen die Grundrechte in erster Linie?',['Vor Eingriffen des Staates in die Freiheit des Einzelnen','Vor Konkurrenz durch andere Unternehmen','Vor steigenden Preisen','Vor schlechten Noten'],0),
+   mc('Welches Grundrecht gilt als „unantastbar“ und steht an erster Stelle?',['Meinungsfreiheit','Menschenwürde','Recht auf Eigentum','Versammlungsfreiheit'],1),
+   mc('Welches „Recht“ ist KEIN Grundrecht im Grundgesetz?',['Religionsfreiheit','Recht auf Zugang zu digitalen Diensten','Recht auf Asyl','Brief-, Post- und Fernmeldegeheimnis'],1),
+   mc('Wie muss eine Versammlung nach dem Grundgesetz sein?',['Friedlich und ohne Waffen','Vom Bürgermeister erlaubt','Mindestens 100 Personen groß','Nur am Wochenende'],0),
+   mc('Wohin kann man sich wenden, wenn der Staat die eigenen Grundrechte verletzt?',['An das Bundesverfassungsgericht (Verfassungsbeschwerde)','An den Bundespräsidenten','An die Schulleitung','An die Vereinten Nationen'],0)]}
+]},
+
+/* ===================== GLOBALISIERUNG ===================== */
+{title:'Globalisierung',sub:'Begriff, Ursachen, Bereiche, die Reise einer Jeans, Vor- und Nachteile',cards:[
+ {id:'gl-def',kind:'learn',title:'Was ist Globalisierung?',src:'Globalisierung neu.pdf, S. 1, Aufgabe 1',
+  body:`<div class="box merke"><b>Definition:</b> Globalisierung ist die <b>zunehmende weltweite Verflechtung</b> von Staaten, Unternehmen und Menschen in <b>Wirtschaft, Politik, Kultur und Umwelt</b>. Was in einem Teil der Welt passiert, hat immer öfter Folgen für andere Teile der Welt.</div>
+  <h4>Ursachen</h4><ul>
+  <li><b>Technischer Fortschritt im Verkehr:</b> Containerschiffe und Flugzeuge machen Transporte schnell und billig.</li>
+  <li><b>Kommunikation:</b> Internet, E-Mail und Smartphone verbinden die Welt in Sekunden.</li>
+  <li><b>Abbau von Handelsschranken:</b> Weniger Zölle und Freihandelsabkommen, z. B. in der EU oder über die Welthandelsorganisation (WTO).</li>
+  <li><b>Ende des Ost-West-Konflikts</b> (1989/90) und Öffnung Chinas: neue Märkte und Produktionsstandorte.</li>
+  <li><b>Unternehmen suchen Kostenvorteile:</b> Produktion dort, wo Löhne niedrig sind; Verkauf dort, wo die Kaufkraft hoch ist.</li></ul>`},
+ {id:'gl-ber',kind:'learn',title:'Die vier Bereiche (Mindmap)',src:'Globalisierung neu.pdf, S. 4, Mindmap',
+  body:tbl(['Bereich','Was dort passiert','Beispiele'],[
+   ['Wirtschaft','Welthandel, internationale Arbeitsteilung, weltweit tätige Konzerne (Global Player), globale Finanzmärkte','Smartphone mit Teilen aus vielen Ländern, Produktion in Billiglohnländern'],
+   ['Politik','Staaten arbeiten zusammen und lösen Probleme gemeinsam, internationale Organisationen','UNO, EU, G20, WTO, Handels- und Klimaabkommen'],
+   ['Umwelt','Umweltprobleme machen nicht an Grenzen halt','Klimawandel, CO₂ durch Transporte, Abholzung des Regenwalds, Plastik im Meer'],
+   ['Kultur','Austausch und Angleichung von Lebensstilen','Musik, Filme, Serien, Essen aus aller Welt, Englisch als Weltsprache, Reisen']])},
+ {id:'gl-jeans',kind:'learn',title:'Die lange Reise einer Jeans',src:'Globalisierung neu.pdf, S. 2, Aufgabe 2',
+  body:tbl(['Station','Was passiert'],[
+   ['1 · Kasachstan','Baumwolle wächst auf großen Plantagen, wird geerntet und in die Türkei geschickt'],
+   ['2 · Türkei','Baumwolle wird in Spinnereien zu Garn gesponnen'],
+   ['3 · Taiwan','Aus dem Garn wird in Webereien der Jeansstoff hergestellt'],
+   ['4 · Polen','Die chemische Indigofarbe (blau) wird produziert'],
+   ['5 · Tunesien','Garn und Stoff werden mit der Indigofarbe eingefärbt'],
+   ['6 · Bulgarien','Der Stoff wird veredelt: weich und knitterarm gemacht'],
+   ['7 · China','Die Jeans wird zusammengenäht, mit Knöpfen und Nieten aus Italien und Futterstoff aus der Schweiz'],
+   ['8 · Frankreich','Letzter Schliff: Waschen mit Bimsstein aus Griechenland („Stone-washed“)'],
+   ['9 · Deutschland','Firmen-Label wird eingenäht, Aufdruck „Made in Germany“']])+
+  `<h4>Folgen der Reise</h4>`+tbl(['Bereich','Folgen'],[
+   ['Umwelt','Zehntausende Kilometer Transport mit Schiff, Lkw und Flugzeug → viel CO₂ und Energieverbrauch. Baumwolle braucht sehr viel Wasser und Pestizide. Chemikalien beim Färben und Waschen belasten Wasser und Böden.'],
+   ['Arbeitsbedingungen','Genäht wird dort, wo Arbeit am billigsten ist: niedrige Löhne, lange Arbeitszeiten, wenig Arbeitsschutz, teils Kinderarbeit.'],
+   ['Wirtschaft','Arbeitsplätze in vielen Ländern. Jeans werden für Käufer in reichen Ländern billig. Der Gewinn bleibt aber vor allem bei Marken und Handel in den Industrieländern. Lange Lieferketten sind störanfällig.'],
+   ['Verbraucher','Die Herkunft ist kaum nachvollziehbar. „Made in Germany“ täuscht, denn in Deutschland wird nur das Label eingenäht.']])+
+  `<div class="box merke"><b>Merke:</b> Die Jeans ist ein Beispiel für <b>internationale Arbeitsteilung</b>: Jeder Schritt findet dort statt, wo er am günstigsten ist.</div>`},
+ {id:'gl-vn',kind:'learn',title:'Vor- und Nachteile der Globalisierung',src:'Globalisierung neu.pdf, S. 3, Aufgabe 3',
+  body:tbl(['Vorteil','Erklärung und Beispiel'],[
+   ['Technischer Fortschritt','Wissen und Erfindungen verbreiten sich schnell, z. B. Medikamente, Impfstoffe, Smartphones.'],
+   ['Produktvielfalt','Im Supermarkt gibt es das ganze Jahr Bananen, Avocados und Waren aus aller Welt.'],
+   ['Neue Arbeitsplätze','Exportfirmen stellen ein; ein Autohersteller baut ein Werk im Ausland und schafft dort Jobs.'],
+   ['Kultureller Austausch','Reisen, Auslandsjahr, Musik und Essen aus anderen Ländern; man lernt andere Kulturen kennen.'],
+   ['Wirtschaftliches Wachstum','Mehr Handel steigert den Wohlstand, z. B. in Deutschland als Exportland oder in China.'],
+   ['Sinkende Preise','Billige Produktion und Konkurrenz machen Produkte günstiger, z. B. Kleidung, Elektronik.'],
+   ['Kommunikation','Videocall nach Australien, Nachrichten in Sekunden um die Welt.']])+
+  tbl(['Nachteil','Erklärung und Beispiel'],[
+   ['Umweltschäden','Lange Transportwege erzeugen CO₂; Regenwald wird für Plantagen abgeholzt.'],
+   ['Ausbeutung billiger Arbeitskräfte','Näherinnen arbeiten für Hungerlöhne; Kinderarbeit z. B. auf Kakao- oder Baumwollplantagen.'],
+   ['Verletzung von Menschenrechten','Fehlende Sicherheit in Fabriken, z. B. der Einsturz der Textilfabrik Rana Plaza in Bangladesch 2013 mit über 1.100 Toten.'],
+   ['Lokale Unternehmen leiden','Mehr Konkurrenzdruck: Der kleine Laden verliert gegen Billigimporte und Online-Riesen.'],
+   ['Verstärkung der Kriminalität','Internationaler Drogen- und Menschenhandel, Produktfälschungen, Cyberkriminalität.'],
+   ['Verlust von Arbeitsplätzen','Firmen verlagern die Produktion ins Ausland, in Deutschland fallen Jobs weg (z. B. Textilindustrie).'],
+   ['Größere Kluft zwischen Arm und Reich','Gewinne fließen in reiche Länder, ärmere Länder bleiben oft billige Rohstofflieferanten.']])},
+
+ {id:'gl-ue1',kind:'ex',title:'Globalisierung definieren',src:'Globalisierung neu.pdf, S. 1, Aufgabe 1',
+  parts:[tx('Definiere den Begriff „Globalisierung“. Gehe dabei auch auf die Ursachen und die verschiedenen Bereiche ein.',
+   `Globalisierung ist die <b>zunehmende weltweite Verflechtung</b> von Staaten, Unternehmen und Menschen. Sie betrifft die Bereiche <b>Wirtschaft</b> (Welthandel, Arbeitsteilung, Konzerne), <b>Politik</b> (Zusammenarbeit in UNO, EU, WTO), <b>Umwelt</b> (Klimawandel, grenzüberschreitende Verschmutzung) und <b>Kultur</b> (Musik, Essen, Sprache, Reisen).<br><b>Ursachen:</b> technischer Fortschritt bei Transport und Kommunikation (Containerschiff, Flugzeug, Internet), sinkende Transportkosten, Abbau von Zöllen und Handelsschranken, Öffnung Osteuropas und Chinas, Unternehmen suchen günstige Produktionsstandorte und neue Absatzmärkte.`)]},
+ {id:'gl-ue2',kind:'ex',title:'Die Stationen der Jeans',src:'Eigene Übung zu Globalisierung neu.pdf, S. 2, Aufgabe 2',
+  parts:[mx('Was passiert in welchem Land?',['Baumwolle anbauen und ernten','Baumwolle zu Garn spinnen','Jeansstoff weben','Indigofarbe herstellen','Stoff einfärben','Stoff veredeln (weich, knitterarm)','Jeans zusammennähen','Waschen mit Bimsstein („Stone-washed“)','Label einnähen, „Made in Germany“'],
+   [['Kasachstan',0],['Türkei',1],['Taiwan',2],['Polen',3],['Tunesien',4],['Bulgarien',5],['China',6],['Frankreich',7],['Deutschland',8]])]},
+ {id:'gl-ue3',kind:'ex',title:'Folgen der Reise einer Jeans',src:'Globalisierung neu.pdf, S. 2, Aufgabe 2',
+  parts:[tx('Erläutere die Folgen der geschilderten Reise einer Jeans.',
+   `<ul><li><b>Umwelt:</b> sehr lange Transportwege (zehntausende Kilometer) → hoher CO₂-Ausstoß und Energieverbrauch; Baumwollanbau verbraucht viel Wasser und Pestizide; Chemikalien beim Färben und Stone-washed belasten Gewässer und die Gesundheit der Arbeiter.</li>
+   <li><b>Soziales:</b> Produktion in Billiglohnländern → niedrige Löhne, lange Arbeitszeiten, schlechter Arbeitsschutz, teilweise Kinderarbeit.</li>
+   <li><b>Wirtschaft:</b> Arbeitsplätze in vielen Ländern, niedrige Preise für Verbraucher in Industrieländern; der größte Teil des Gewinns bleibt aber bei Marke und Handel. Abhängigkeit von langen, störanfälligen Lieferketten.</li>
+   <li><b>Verbraucher:</b> Herkunft nicht nachvollziehbar, „Made in Germany“ ist irreführend.</li></ul>`)]},
+ {id:'gl-ue4',kind:'ex',title:'Vor- oder Nachteil?',src:'Eigene Übung zu Globalisierung neu.pdf, S. 3, Aufgabe 3',
+  parts:[mx('Welcher Vorteil passt zum Beispiel?',['Technischer Fortschritt','Produktvielfalt','Neue Arbeitsplätze','Kultureller Austausch','Wirtschaftliches Wachstum','Sinkende Preise','Kommunikation'],
+   [['Ein neuer Impfstoff wird in wenigen Monaten weltweit eingesetzt.',0],['Im Winter gibt es im Supermarkt Erdbeeren aus Spanien und Mangos aus Peru.',1],['Ein deutscher Maschinenbauer bekommt Aufträge aus Asien und stellt 50 Leute ein.',2],['Du machst ein Auslandsjahr in Kanada und lernst dort Freunde aus aller Welt kennen.',3],['Ein Land steigert durch Exporte seinen Wohlstand.',4],['Ein T-Shirt kostet nur noch 5 €.',5],['Du telefonierst kostenlos per Video mit deiner Cousine in Australien.',6]]),
+   mx('Welcher Nachteil passt zum Beispiel?',['Umweltschäden','Ausbeutung billiger Arbeitskräfte','Verletzung von Menschenrechten','Lokale Unternehmen leiden','Verstärkung der Kriminalität','Verlust von Arbeitsplätzen','Kluft zwischen armen und reichen Ländern wächst'],
+   [['Regenwald wird für Palmöl-Plantagen abgeholzt.',0],['Näherinnen arbeiten 14 Stunden am Tag für einen Hungerlohn.',1],['In einer Fabrik ohne Brandschutz sterben bei einem Unglück viele Arbeiter, Gewerkschaften sind verboten.',2],['Der Schuhladen in der Innenstadt muss schließen, weil alle billig im Internet bestellen.',3],['Gefälschte Markenware und Drogen werden über internationale Netzwerke geschmuggelt.',4],['Ein Werk in Deutschland schließt, die Produktion geht nach Osteuropa.',5],['Afrikanische Länder exportieren billige Rohstoffe, die Gewinne aus den fertigen Produkten bleiben in Europa.',6]])]},
+ {id:'gl-ue5',kind:'ex',title:'Mindmap: Welcher Bereich?',src:'Eigene Übung zu Globalisierung neu.pdf, S. 4, Mindmap',
+  parts:[mx('Ordne jedes Beispiel einem Bereich der Globalisierung zu.',['Wirtschaft','Politik','Umwelt','Kultur'],
+   [['Unternehmen lassen in Billiglohnländern produzieren.',0],['Containerschiffe bringen Waren aus China nach Hamburg.',0],['Konzerne wie Apple oder VW verkaufen weltweit.',0],['Staaten arbeiten in der UNO, der EU oder der G20 zusammen.',1],['Länder vereinbaren Abkommen über Zölle und Handel.',1],['CO₂-Ausstoß durch weltweite Transporte.',2],['Plastikmüll treibt in allen Weltmeeren.',2],['Regenwald wird für Soja-Plantagen abgeholzt.',2],['Serien aus den USA und Korea sind weltweit beliebt.',3],['Englisch wird zur Weltsprache.',3],['Pizza, Sushi und Döner gibt es in fast jeder Stadt.',3]])]},
+ {id:'gl-ue6',kind:'ex',title:'Vor- und Nachteile erläutern',src:'Globalisierung neu.pdf, S. 3, Aufgabe 3a',
+  parts:[tx('Erläutere je zwei Vorteile und zwei Nachteile der Globalisierung mit einem Beispiel.',
+   `Beispiel-Lösung:<ul><li><b>Produktvielfalt (Vorteil):</b> Durch den Welthandel gibt es Waren aus aller Welt, z. B. ganzjährig Obst aus Südamerika.</li>
+   <li><b>Sinkende Preise (Vorteil):</b> Weil Firmen dort produzieren, wo es am günstigsten ist, und weltweit konkurrieren, werden Produkte billiger, z. B. Kleidung.</li>
+   <li><b>Ausbeutung billiger Arbeitskräfte (Nachteil):</b> Die niedrigen Preise entstehen oft durch Hungerlöhne und schlechte Arbeitsbedingungen, z. B. in Textilfabriken in Asien.</li>
+   <li><b>Umweltschäden (Nachteil):</b> Lange Transportwege mit Schiffen und Flugzeugen erhöhen den CO₂-Ausstoß und verstärken den Klimawandel.</li></ul>
+   Aufbau: Vorteil/Nachteil nennen → erklären, <b>warum</b> er durch Globalisierung entsteht → konkretes Beispiel.`)]}
+]},
+
+/* ===================== MIGRATION ===================== */
+{title:'Migration',sub:'Begriffe, Push- und Pull-Faktoren, Gründe für Migration',cards:[
+ {id:'mi-def',kind:'learn',title:'Migration und das Wortfeld',src:'Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 1',
+  body:`<div class="box merke"><b>Definition:</b> Migration (lateinisch <i>migrare</i> = wandern) ist die <b>dauerhafte Verlegung des Wohnortes</b> von Menschen, entweder über Landesgrenzen hinweg oder innerhalb eines Landes.</div>`+
+  tbl(['Begriff','Bedeutung'],[
+   ['Migrant/Migrantin','Person, die ihren Wohnort dauerhaft wechselt'],
+   ['Emigration (Auswanderung)','Menschen verlassen ihr Herkunftsland. Aus Sicht des Herkunftslandes: Emigranten'],
+   ['Immigration (Einwanderung)','Menschen ziehen in ein anderes Land zu. Aus Sicht des Ziellandes: Immigranten'],
+   ['Binnenmigration','Wanderung innerhalb eines Landes, z. B. vom Land in die Stadt (Landflucht) oder nach 1990 von Ost- nach Westdeutschland'],
+   ['Remigration','Rückkehr in das Herkunftsland'],
+   ['Flucht','Erzwungene Migration, z. B. wegen Krieg, Verfolgung oder Naturkatastrophen'],
+   ['Flüchtling','Person, die ihr Land wegen Verfolgung (z. B. wegen Religion, Nationalität oder politischer Überzeugung) oder Krieg verlassen musste'],
+   ['Asyl','Schutz, den ein Staat politisch Verfolgten gewährt (in Deutschland ein Grundrecht)'],
+   ['Arbeitsmigration','Wanderung, um Arbeit zu finden, z. B. die „Gastarbeiter“, die ab 1955 angeworben wurden'],
+   ['Bildungsmigration','Wanderung für Studium oder Ausbildung'],
+   ['Umwelt-/Klimamigration','Wanderung, weil die Heimat durch Dürre, Überschwemmungen oder steigenden Meeresspiegel unbewohnbar wird'],
+   ['Integration','Eingliederung von Zugewanderten in die Gesellschaft: Sprache, Arbeit, Bildung, Teilhabe']])+
+  `<div class="box"><b>Freiwillig oder erzwungen?</b> Bei freiwilliger Migration entscheiden Menschen selbst (z. B. für einen Job). Bei erzwungener Migration haben sie kaum eine Wahl (Krieg, Verfolgung, Katastrophen).</div>`},
+ {id:'mi-pp',kind:'learn',title:'Push- und Pull-Faktoren',src:'Migration und ihre Ursachen neu.pdf, S. 1–2, Aufgaben 2 und 3',
+  body:`<div class="box merke"><b>Push-Faktoren</b> (to push = drücken, stoßen) sind Gründe im <b>Herkunftsland</b>, die Menschen <b>wegdrängen</b>.<br><b>Pull-Faktoren</b> (to pull = ziehen) sind Anreize im <b>Zielland</b>, die Menschen <b>anziehen</b>.<br>Meist wirken beide zusammen.</div>`+
+  tbl(['Bereich','Push-Faktoren (Herkunftsland)','Pull-Faktoren (Zielland)'],[
+   ['Politisch','Krieg, Bürgerkrieg, politische Verfolgung, Unterdrückung, Korruption','Frieden, Sicherheit, Demokratie, Meinungs- und Religionsfreiheit, Asylrecht'],
+   ['Wirtschaftlich','Armut, Arbeitslosigkeit, niedrige Löhne, keine Perspektive','Freie Arbeitsplätze, höhere Löhne, stabile Wirtschaft, Fachkräftemangel'],
+   ['Sozial','Diskriminierung, schlechte Schulen und Gesundheitsversorgung','Gute Bildung, gute medizinische Versorgung, soziale Absicherung, Familie und Freunde vor Ort'],
+   ['Ökologisch','Dürre, Hunger, Naturkatastrophen, Klimawandel, Umweltzerstörung','Sichere Lebensbedingungen, intakte Umwelt']])+
+  `<p><b>Eselsbrücke:</b> <b>Push</b> = „Ich muss hier weg.“ · <b>Pull</b> = „Da will ich hin.“</p>`},
+
+ {id:'mi-ue1',kind:'ex',title:'Begriffe aus dem Wortfeld',src:'Eigene Übung zu Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 1',
+  parts:[mx('Welcher Begriff passt zur Erklärung?',['Migration','Emigration','Immigration','Binnenmigration','Remigration','Flucht','Asyl','Integration'],
+   [['Dauerhafte Verlegung des Wohnortes, über Landesgrenzen oder innerhalb eines Landes',0],['Auswanderung: Menschen verlassen ihr Herkunftsland',1],['Einwanderung: Menschen ziehen in ein anderes Land zu',2],['Wanderung innerhalb eines Landes, z. B. vom Land in die Stadt',3],['Rückkehr in das Herkunftsland',4],['Erzwungene Migration, z. B. wegen Krieg oder Verfolgung',5],['Schutz, den ein Staat politisch Verfolgten gewährt',6],['Eingliederung von Zugewanderten in die Gesellschaft',7]])]},
+ {id:'mi-ue1b',kind:'ex',title:'Migration definieren',src:'Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 1',
+  parts:[tx('Definiere den Begriff „Migration“ und erkläre mindestens vier weitere Begriffe aus dem Wortfeld.',
+   `<b>Migration</b> ist die dauerhafte Verlegung des Wohnortes von Menschen, über Landesgrenzen hinweg oder innerhalb eines Landes.<ul><li><b>Emigration:</b> Auswanderung aus dem Herkunftsland.</li><li><b>Immigration:</b> Einwanderung in ein Zielland.</li><li><b>Binnenmigration:</b> Wanderung innerhalb eines Landes.</li><li><b>Flucht:</b> erzwungene Migration wegen Krieg, Verfolgung oder Katastrophen.</li><li><b>Asyl:</b> Schutz für politisch Verfolgte.</li><li><b>Integration:</b> Eingliederung in die Gesellschaft des Ziellandes.</li></ul>`)]},
+ {id:'mi-ue2',kind:'ex',title:'Push- und Pull-Faktoren erläutern',src:'Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 2',
+  parts:[tx('Erläutere, was man in Bezug auf Migration unter „Push-Faktoren“ und „Pull-Faktoren“ versteht.',
+   `<b>Push-Faktoren</b> sind Gründe im Herkunftsland, die Menschen dazu bringen, ihre Heimat zu verlassen. Sie „drücken“ die Menschen weg, z. B. Krieg, Verfolgung, Armut, Arbeitslosigkeit oder Naturkatastrophen.<br><b>Pull-Faktoren</b> sind Anreize im Zielland, die Menschen „anziehen“, z. B. Sicherheit, Arbeitsplätze, höhere Löhne, Demokratie, gute Bildung oder Familie vor Ort.<br>Meist wirken Push- und Pull-Faktoren zusammen.`)]},
+ {id:'mi-ue3',kind:'ex',title:'Gründe für Migration: Push oder Pull?',src:'Migration und ihre Ursachen neu.pdf, S. 2, Aufgabe 3',
+  parts:[tx('a) Nenne mindestens sechs Gründe für Migration.',
+    `Zum Beispiel: Krieg, politische Verfolgung, Armut, Arbeitslosigkeit, Naturkatastrophen und Klimawandel, Diskriminierung (alles Push); Sicherheit, Arbeitsplätze, höhere Löhne, Demokratie und Freiheit, Bildung, Familie im Zielland (alles Pull).`),
+   mx('b) Markiere die Gründe als Push- oder Pull-Faktoren.',PP,
+   [['Krieg im Heimatland',0],['Freie Arbeitsplätze',1],['Politische Verfolgung',0],['Höhere Löhne',1],['Armut und Hunger',0],['Familie lebt bereits dort',1],['Arbeitslosigkeit',0],['Gute Bildungsmöglichkeiten',1],['Dürre durch den Klimawandel',0],['Demokratie und Meinungsfreiheit',1],['Diskriminierung wegen der Religion',0],['Frieden und Sicherheit',1]])]},
+ {id:'mi-ue4',kind:'ex',title:'Welche Art von Migration?',src:'Eigene Übung zu Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 1',
+  parts:[mx('Ordne jedem Fall die passende Art von Migration zu.',['Binnenmigration','Flucht','Remigration','Arbeitsmigration','Bildungsmigration','Umwelt-/Klimamigration'],
+   [['Viele junge Menschen ziehen aus Dörfern in der Uckermark nach Berlin.',0],['Eine Familie verlässt Syrien wegen des Bürgerkriegs.',1],['Ein ehemaliger Gastarbeiter geht nach 30 Jahren in Deutschland zurück in die Türkei.',2],['Eine Pflegekraft von den Philippinen kommt für eine feste Stelle nach Deutschland.',3],['Ein Student aus Indien geht für sein Studium nach Deutschland.',4],['Bauern verlassen ihre Insel, weil der steigende Meeresspiegel ihre Felder versalzt.',5]])]}
+]},
+
+/* ===================== WIEDERVEREINIGUNG ===================== */
+{title:'Wiedervereinigung',sub:'Neun Meilensteine 1989/90, Personen, Fragen zum Text',cards:[
+ {id:'wv-zeit',kind:'learn',title:'Die Meilensteine im Überblick',src:'Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  body:tbl(['Datum','Ereignis','Das Wichtigste'],[
+   ['Frühjahr–Herbst 1989','Wahlbetrug, Massenflucht, Montagsdemos','Reformen in Polen, Ungarn, Sowjetunion – die DDR verweigert sie. <b>7. Mai 1989</b>: Fälschung der Kommunalwahl wird aufgedeckt. Sommer: Flucht über Ungarn/Österreich und die Botschaften in Warschau, Prag, Budapest (Juli/August über 50.000). Ab September: <b>Montagsdemonstrationen</b>.'],
+   ['7. Oktober 1989','40 Jahre DDR','SED feiert mit Militärparaden. <b>Gorbatschow</b> fordert öffentlich Reformen. Proteste werden aufgelöst, Demonstranten verhaftet. <b>18. Oktober</b>: Honecker tritt zurück, Nachfolger <b>Egon Krenz</b>.'],
+   ['9. November 1989','Mauerfall','<b>Schabowski</b> verkündet die neue Reiseregelung und sagt fälschlich, sie gelte <b>ab sofort</b>. Massen strömen zu den Grenzübergängen, die Grenzposten öffnen in der Nacht. Die Mauer war nach <b>28 Jahren</b> offen.'],
+   ['28. November 1989','Zehn-Punkte-Programm','<b>Helmut Kohl</b> (CDU) zeigt Schritte zur Einheit: konföderative Strukturen, Wirtschaftshilfe gegen Reformen. Frankreich, Großbritannien und die Sowjetunion waren nicht eingeweiht und reagieren ablehnend; nur US-Präsident Bush war informiert.'],
+   ['10. Februar 1990','Kohl trifft Gorbatschow','Gorbatschow ist grundsätzlich einverstanden mit der Einheit. Streitpunkt bleibt die <b>NATO</b>: BRD und USA wollen ein vereintes Deutschland in der NATO, die Sowjetunion lehnt ab.'],
+   ['18. März 1990','Freie Volkskammerwahl','Erste freie Wahl der DDR, Wahlbeteiligung 93,4 %. Sieger: <b>„Allianz für Deutschland“</b> (Ost-CDU, DA, DSU) mit 48,1 %, SPD 21,9 %, PDS (umbenannte SED) 16,4 %. Regierungschef: <b>Lothar de Maizière</b> (CDU).'],
+   ['1. Juli 1990','Währungs-, Wirtschafts- und Sozialunion','Staatsvertrag (unterzeichnet am 18. Mai 1990): soziale Marktwirtschaft, D-Mark (Umtausch 1 : 1), Renten- und Krankenversicherung der BRD, <b>Treuhandanstalt</b> saniert, privatisiert oder schließt die volkseigenen Betriebe, keine Personenkontrollen mehr an der innerdeutschen Grenze. Folge: hohe Arbeitslosigkeit im Osten.'],
+   ['12. September 1990','Zwei-plus-Vier-Vertrag','BRD und DDR + die vier Siegermächte (Sowjetunion, USA, Großbritannien, Frankreich) in Moskau. Deutschland wird voll souverän, darf in der NATO bleiben. Bedingungen: endgültige Grenzen, Verzicht auf Gebietsansprüche und ABC-Waffen, Bundeswehr höchstens 370.000 Soldaten. Sowjetische Truppen ziehen ab.'],
+   ['3. Oktober 1990','Einigungsvertrag tritt in Kraft','Das <b>Grundgesetz</b> gilt nun auch auf dem Gebiet der DDR. <b>Berlin</b> wird Hauptstadt, der 3. Oktober „<b>Tag der Deutschen Einheit</b>“.']])},
+ {id:'wv-pers',kind:'learn',title:'Personen und Begriffe',src:'Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  body:tbl(['Person','Rolle'],[
+   ['Michail Gorbatschow','Sowjetischer Partei- und Staatschef, fordert Reformen in der DDR, stimmt der Einheit grundsätzlich zu'],
+   ['Erich Honecker','SED-Generalsekretär, tritt am 18. Oktober 1989 zurück'],
+   ['Egon Krenz','Nachfolger von Honecker'],
+   ['Günter Schabowski','Politbüromitglied, verkündet am 9. November versehentlich die sofortige Reisefreiheit'],
+   ['Helmut Kohl','Bundeskanzler (CDU), Zehn-Punkte-Programm, trifft Gorbatschow in Moskau'],
+   ['George H. W. Bush','US-Präsident, als Einziger vorab über das Zehn-Punkte-Programm informiert'],
+   ['Hans Modrow','Ministerpräsident der DDR Anfang 1990'],
+   ['Lothar de Maizière','CDU, nach der freien Volkskammerwahl Regierungschef der DDR']])+
+  tbl(['Begriff','Bedeutung'],[
+   ['SED','Sozialistische Einheitspartei, Staatspartei der DDR; 1990 umbenannt in PDS'],
+   ['Volkskammer','Parlament der DDR'],
+   ['Nationale Front / Einheitsliste','Bei DDR-Wahlen gab es nur eine Liste: zustimmen, ablehnen oder ungültig wählen'],
+   ['Warschauer Pakt','Militärbündnis der Ostblockstaaten unter Führung der Sowjetunion'],
+   ['NATO','Westliches Militärbündnis, zu dem die BRD gehört'],
+   ['Treuhandanstalt','Sollte die volkseigenen Betriebe der DDR sanieren, privatisieren oder stilllegen'],
+   ['Siegermächte','Die vier Sieger des Zweiten Weltkriegs: Sowjetunion, USA, Großbritannien, Frankreich']])},
+
+ {id:'wv-ue1',kind:'ex',title:'Zeitleiste: Wann war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  parts:[mx('Ordne jedem Ereignis das richtige Datum zu.',WV.map(x=>x[0]),[3,7,0,5,9,2,6,1,8,4].map(i=>[WV[i][1],i]))]},
+ {id:'wv-ue2',kind:'ex',title:'Wer war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  parts:[mx('Ordne jeder Person ihre Rolle zu.',['Sowjetischer Partei- und Staatschef','SED-Generalsekretär bis Oktober 1989','Nachfolger Honeckers','Verkündete versehentlich die sofortige Reisefreiheit','Bundeskanzler mit Zehn-Punkte-Programm','US-Präsident','Regierungschef nach der freien Volkskammerwahl'],
+   [['Helmut Kohl',4],['Günter Schabowski',3],['Michail Gorbatschow',0],['Lothar de Maizière',6],['Erich Honecker',1],['George H. W. Bush',5],['Egon Krenz',2]])]},
+ {id:'wv-ue3',kind:'ex',title:'Fragen zum Text: 1 bis 3',src:'Wiedervereinigung Meilensteine.pdf, S. 5, Fragen 1–3',
+  parts:[
+   tx('1) Was versteht man unter den sogenannten Montagsdemonstrationen?','Ab Anfang <b>September 1989</b> protestierten unterschiedliche Oppositionsgruppen jeden Montag gemeinsam für <b>grundlegende Reformen</b> des Staates (z. B. freie Wahlen, Reisefreiheit). Die SED-Führung versuchte, die Proteste zu unterdrücken, trotzdem wuchs die Zahl der Teilnehmenden rasch. (Bekanntester Ort: Leipzig, Ruf „Wir sind das Volk“.)'),
+   tx('2) Welche Ereignisse überschatteten die Feierlichkeiten zum 40. Jahrestag der DDR-Gründung?','Die <b>Auswanderungswelle</b> (Massenflucht über Ungarn und die Botschaften, im Juli/August über 50.000 Menschen) und <b>Proteste im ganzen Land</b>: Kundgebungen wurden behindert oder aufgelöst, Demonstranten angegriffen oder verhaftet. Seit dem Wahlbetrug vom 7. Mai gab es jeden Siebten Proteste. Außerdem forderte <b>Gorbatschow</b> am Rande der Feier öffentlich Reformen.'),
+   tx('3) Welcher Fehler unterlief Günter Schabowski?','Auf der Pressekonferenz am <b>9. November 1989</b> verkündete er die neue Reiseregelung und sagte fälschlicherweise, sie gelte <b>ab sofort</b>. Eigentlich sollten die Lockerungen erst später in Kraft treten. Daraufhin strömten Massen zu den Grenzübergängen, die überforderten Grenzposten öffneten in der Nacht alle Berliner Übergänge: <b>Mauerfall</b>.')]},
+ {id:'wv-ue4',kind:'ex',title:'Fragen zum Text: 4 bis 6',src:'Wiedervereinigung Meilensteine.pdf, S. 5–6, Fragen 4–6',
+  parts:[
+   tx('4) Warum führte Helmut Kohls Zehn-Punkte-Programm zu Konflikten?','Kohl hatte die Regierungen von <b>Frankreich, Großbritannien und der Sowjetunion nicht eingeweiht</b>, nur US-Präsident Bush war informiert. Deshalb reagierten sie zunächst ablehnend. Vor allem Frankreich und Großbritannien, aber auch andere europäische Länder fürchteten eine <b>wirtschaftliche und politische Überlegenheit</b> eines vereinten Deutschlands.'),
+   tx('5) Welche Rolle spielte die NATO im Gespräch zwischen Gorbatschow und Kohl?','Sie war der <b>Streitpunkt</b>: Gorbatschow war mit der Einheit grundsätzlich einverstanden. Die BRD und die USA wollten aber, dass ein vereintes Deutschland <b>in der NATO bleibt</b>; die Sowjetunion <b>lehnte das ab</b>. Die Frage blieb am 10. Februar 1990 ungeklärt und wurde erst im 2+4-Vertrag gelöst (freie Bündniswahl).'),
+   tx('6) Wer gewann die erste freie Volkskammerwahl in der DDR?','Die <b>„Allianz für Deutschland“</b> (Ost-CDU, Demokratischer Aufbruch, Deutsche Soziale Union) mit <b>48,1 %</b> – überraschend, denn Umfragen hatten die SPD (21,9 %) vorn gesehen. Regierungschef wurde Lothar de Maizière (CDU) in einer Großen Koalition.')]},
+ {id:'wv-ue5',kind:'ex',title:'Fragen zum Text: 7 bis 9',src:'Wiedervereinigung Meilensteine.pdf, S. 6, Fragen 7–9',
+  parts:[
+   tx('7) Nenne zwei Inhalte des Staatsvertrags zur Währungs-, Wirtschafts- und Sozialunion.','Zwei davon reichen:<ul><li>Einführung der <b>sozialen Marktwirtschaft</b> (DDR übernimmt das Wirtschaftssystem der BRD)</li><li>gemeinsame Währung (D-Mark), Umtausch 1 : 1</li><li>Übernahme der <b>Sozialversicherung</b> der BRD (Renten-, Krankenversicherung)</li><li><b>Treuhandanstalt</b> soll volkseigene Betriebe sanieren, privatisieren oder stilllegen</li><li>Personenkontrollen an der innerdeutschen Grenze werden abgeschafft</li></ul>'),
+   tx('8) Welche Staaten unterzeichneten den 2+4-Vertrag?','Die „zwei“: <b>Bundesrepublik Deutschland</b> und <b>DDR</b>. Die „vier“ Siegermächte des Zweiten Weltkriegs: <b>Sowjetunion, USA, Großbritannien, Frankreich</b>. Unterzeichnet am 12. September 1990 in Moskau.'),
+   tx('9) Welche Bedingungen akzeptierte die Bundesrepublik Deutschland im 2+4-Vertrag?','<ul><li>Die <b>endgültigen Grenzen</b> werden anerkannt, Verzicht auf alle Gebietsansprüche gegenüber anderen Staaten</li><li>Verzicht auf <b>ABC-Waffen</b> (atomare, biologische, chemische)</li><li><b>Bundeswehr höchstens 370.000 Soldaten</b></li></ul>Dafür erhielt Deutschland die volle Souveränität und die freie Bündniswahl (NATO).')]},
+ {id:'wv-ue6',kind:'ex',title:'Quiz zur Wiedervereinigung',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf',
+  parts:[
+   mc('Wie lange stand die Berliner Mauer, als sie geöffnet wurde?',['18 Jahre','28 Jahre','40 Jahre','45 Jahre'],1),
+   mc('Wer wurde Nachfolger von Erich Honecker?',['Egon Krenz','Günter Schabowski','Hans Modrow','Lothar de Maizière'],0),
+   mc('Wer gewann die Volkskammerwahl am 18. März 1990?',['SPD','PDS','Allianz für Deutschland','Bund Freier Demokraten'],2),
+   mc('Was bewirkte der Einigungsvertrag?',['Das Grundgesetz gilt auch auf dem Gebiet der DDR','Die Verfassung der DDR gilt auch im Westen','Die DDR tritt dem Warschauer Pakt bei','Bonn bleibt Hauptstadt'],0),
+   mc('Welche Aufgabe hatte die Treuhandanstalt?',['Volkseigene Betriebe sanieren, privatisieren oder stilllegen','Die Grenze bewachen','Die Volkskammerwahl organisieren','Flüchtlinge in Botschaften versorgen'],0),
+   mc('Was regelt der Zwei-plus-Vier-Vertrag NICHT?',['Die endgültigen Grenzen Deutschlands','Den Abzug der sowjetischen Truppen','Die Einführung der D-Mark in der DDR','Die freie Bündniswahl (NATO)'],2,'Die D-Mark kam mit der <b>Währungs-, Wirtschafts- und Sozialunion</b> am 1. Juli 1990.'),
+   mc('Wo wurde der Zwei-plus-Vier-Vertrag unterzeichnet?',['Berlin','Bonn','Moskau','Washington'],2),
+   mc('Wie heißt die SED nach ihrer Umbenennung?',['PDS','DSU','DA','Ost-CDU'],0)]}
+]},
+
+/* ===================== SPIELE ===================== */
+{title:'Begriffe & Spiele',wide:true,sub:'Suchsel und Karteikarten zu allen vier Themen',cards:[
+ {id:'g-ws',kind:'game',title:'Suchsel: 20 Begriffe',src:'Eigenes Suchsel zu allen Blättern',game:'ws'},
+ {id:'g-fgr',kind:'game',title:'Karteikarten: Grundrechte',src:'Eigene Karteikarten zu Die Grundrechte Teil 1.pdf und Teil 2.pdf',game:'flash',deck:[
+  ['Grundrechte','Die wichtigsten Rechte jedes Menschen gegenüber dem Staat, ganz am Anfang des Grundgesetzes.'],
+  ['Grundgesetz','Die Verfassung der Bundesrepublik Deutschland. Seit dem 3. Oktober 1990 gilt es auch in den neuen Ländern.'],
+  ['Menschenwürde','„Die Würde des Menschen ist unantastbar.“ Grundlage aller anderen Grundrechte. Beispiel: Verbot von Folter.'],
+  ['Allgemeine Handlungsfreiheit','Du darfst dich frei entfalten, solange du anderen nicht schadest. Beispiel: Kleidung selbst wählen.'],
+  ['Recht auf Leben und körperliche Unversehrtheit','Niemand darf dich töten oder verletzen; der Staat muss dich schützen, z. B. bei Terrorgefahr.'],
+  ['Gleichheit vor dem Gesetz','Alle sind vor dem Gesetz gleich, Männer und Frauen gleichberechtigt, niemand darf benachteiligt werden.'],
+  ['Religionsfreiheit','Glauben frei wählen und ausüben, z. B. öffentlich beten – oder gar nicht glauben.'],
+  ['Meinungsfreiheit','Meinung frei äußern und verbreiten, inklusive Pressefreiheit, z. B. Zeitungsartikel.'],
+  ['Versammlungsfreiheit','Friedlich und ohne Waffen versammeln, z. B. Demonstrationen.'],
+  ['Vereinigungsfreiheit','Vereine, Parteien und Gewerkschaften gründen oder beitreten.'],
+  ['Brief-, Post- und Fernmeldegeheimnis','Briefe, Pakete, Telefonate und Nachrichten sind privat.'],
+  ['Unversehrtheit der Wohnung','Die eigene Wohnung ist geschützt, z. B. keine Kameraüberwachung, Durchsuchung nur mit richterlicher Anordnung.'],
+  ['Recht auf Eigentum','Über das Eigene frei verfügen, z. B. über dein Geld. Aber: Eigentum verpflichtet.'],
+  ['Recht auf Asyl','Politisch Verfolgte bekommen Schutz in Deutschland.'],
+  ['Kein Grundrecht','Intakte Umwelt (nur Staatsziel), Erholung, Gesundheitsvorsorge, sichere häusliche Umgebung, digitale Dienste, Kommunikationsnetze.']]},
+ {id:'g-fgl',kind:'game',title:'Karteikarten: Globalisierung',src:'Eigene Karteikarten zu Globalisierung neu.pdf',game:'flash',deck:[
+  ['Globalisierung','Zunehmende weltweite Verflechtung von Staaten, Unternehmen und Menschen in Wirtschaft, Politik, Kultur und Umwelt.'],
+  ['Ursachen der Globalisierung','Technischer Fortschritt bei Transport und Kommunikation, sinkende Transportkosten, Abbau von Zöllen, Öffnung Osteuropas und Chinas, Suche nach billigen Produktionsstandorten.'],
+  ['Internationale Arbeitsteilung','Jeder Produktionsschritt findet dort statt, wo er am günstigsten ist – siehe die Reise der Jeans.'],
+  ['Global Player','Konzern, der weltweit produziert und verkauft.'],
+  ['Billiglohnland','Land mit niedrigen Löhnen, in das Unternehmen ihre Produktion verlagern.'],
+  ['Lieferkette','Alle Stationen eines Produkts vom Rohstoff bis zum Kunden.'],
+  ['Zoll','Abgabe auf eingeführte Waren. Abbau von Zöllen fördert den Welthandel.'],
+  ['WTO','Welthandelsorganisation: setzt Regeln für den internationalen Handel.'],
+  ['Reise einer Jeans','Kasachstan → Türkei → Taiwan → Polen → Tunesien → Bulgarien → China → Frankreich → Deutschland.'],
+  ['„Made in Germany“ bei der Jeans','Irreführend: In Deutschland wird nur das Label eingenäht.'],
+  ['Vorteile der Globalisierung','Technischer Fortschritt, Produktvielfalt, neue Arbeitsplätze, kultureller Austausch, Wachstum, sinkende Preise, Kommunikation.'],
+  ['Nachteile der Globalisierung','Umweltschäden, Ausbeutung, Menschenrechtsverletzungen, Druck auf lokale Firmen, Kriminalität, Jobverlust, Kluft zwischen Arm und Reich.'],
+  ['Bereiche der Globalisierung','Wirtschaft, Politik, Umwelt, Kultur.']]},
+ {id:'g-fmi',kind:'game',title:'Karteikarten: Migration',src:'Eigene Karteikarten zu Migration und ihre Ursachen neu.pdf',game:'flash',deck:[
+  ['Migration','Dauerhafte Verlegung des Wohnortes, über Landesgrenzen oder innerhalb eines Landes.'],
+  ['Emigration','Auswanderung aus dem Herkunftsland.'],
+  ['Immigration','Einwanderung in ein Zielland.'],
+  ['Binnenmigration','Wanderung innerhalb eines Landes, z. B. vom Land in die Stadt.'],
+  ['Remigration','Rückkehr ins Herkunftsland.'],
+  ['Flucht','Erzwungene Migration wegen Krieg, Verfolgung oder Katastrophen.'],
+  ['Asyl','Schutz für politisch Verfolgte; in Deutschland ein Grundrecht.'],
+  ['Arbeitsmigration','Wanderung, um Arbeit zu finden, z. B. die „Gastarbeiter“ ab 1955.'],
+  ['Integration','Eingliederung von Zugewanderten: Sprache, Arbeit, Bildung, Teilhabe.'],
+  ['Push-Faktoren','Gründe im Herkunftsland, die wegdrängen: Krieg, Verfolgung, Armut, Arbeitslosigkeit, Naturkatastrophen.'],
+  ['Pull-Faktoren','Anreize im Zielland, die anziehen: Sicherheit, Arbeit, höhere Löhne, Demokratie, Bildung, Familie.']]},
+ {id:'g-fwv',kind:'game',title:'Karteikarten: Wiedervereinigung',src:'Eigene Karteikarten zu Wiedervereinigung Meilensteine.pdf',game:'flash',deck:[
+  ['7. Mai 1989','Wahlbetrug bei den DDR-Kommunalwahlen wird aufgedeckt.'],
+  ['Montagsdemonstrationen','Ab September 1989 jeden Montag gemeinsamer Protest der Opposition für Reformen.'],
+  ['7. Oktober 1989','40 Jahre DDR. Gorbatschow fordert Reformen, Proteste werden niedergeschlagen.'],
+  ['18. Oktober 1989','Honecker tritt zurück, Egon Krenz folgt.'],
+  ['9. November 1989','Mauerfall: Schabowski verkündet versehentlich die sofortige Reisefreiheit.'],
+  ['28. November 1989','Kohls Zehn-Punkte-Programm zur deutschen Einheit.'],
+  ['10. Februar 1990','Kohl bei Gorbatschow in Moskau: Ja zur Einheit, Streit um die NATO.'],
+  ['18. März 1990','Erste freie Volkskammerwahl. Sieger: Allianz für Deutschland (48,1 %).'],
+  ['1. Juli 1990','Währungs-, Wirtschafts- und Sozialunion: D-Mark, soziale Marktwirtschaft, Treuhand.'],
+  ['12. September 1990','Zwei-plus-Vier-Vertrag in Moskau: volle Souveränität, Grenzen endgültig, NATO erlaubt.'],
+  ['3. Oktober 1990','Einigungsvertrag: Grundgesetz gilt in ganz Deutschland, Tag der Deutschen Einheit.'],
+  ['Treuhandanstalt','Sanierte, privatisierte oder schloss die volkseigenen Betriebe der DDR.'],
+  ['Zwei plus Vier','BRD und DDR + Sowjetunion, USA, Großbritannien, Frankreich.'],
+  ['Bedingungen im 2+4-Vertrag','Grenzen endgültig, keine Gebietsansprüche, keine ABC-Waffen, Bundeswehr max. 370.000 Soldaten.']]}
+]}
+];
+
+/* ---------- Suchsel ---------- */
+const GRID=["AMSMREMMAKSKLOVF","ZMNEGRELIGIONWMW","GUONRAHUHIFOCUPH","OTISPGNUNIEMSDGF","RNTCPCOWNIIASYLO","BEAHMGRUNDGESETZ","AGREVLCKARAIGNNO","TIGNWEINHEITWZNB","SEEWUPMHSUPLUEUI","CLTÜTIEHHCIELGAN","HRNRSEBTHCULFUCU","OSIDMNOITARGIMPM","WNAELLAFREUAMCGD","ZATRBLAKOHLLNEWI","OEGNUREISILABOLG","ZJEVDNAHUERTENKS"].map(r=>[...r]);
+const WORDS=['GRUNDGESETZ','MENSCHENWÜRDE','ASYL','EIGENTUM','GLEICHHEIT','RELIGION','MEINUNG','MIGRATION','FLUCHT','PUSH','PULL','INTEGRATION','GLOBALISIERUNG','JEANS','MAUERFALL','KOHL','GORBATSCHOW','TREUHAND','VOLKSKAMMER','EINHEIT'];
+
+/* ===================== App (Sparbank-Stil) ===================== */
+const KEY='ka-bernauer-0912-v1';
+let S={prog:{},stat:{},chk:{},ws:{},fl:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const h=html=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const dstr=(d,m,y)=>String(d).padStart(2,'0')+'.'+String(m).padStart(2,'0')+'.'+y;
+
+/* ---------- Module ---------- */
+const TOPIC_ID={'Grundrechte':'grundrechte','Globalisierung':'globalisierung','Migration':'migration','Wiedervereinigung':'wiedervereinigung','Begriffe & Spiele':'spiele'};
+const NAVNAME={};
+const CHECKLIST=(COLS.find(c=>c.title==='Start').cards.find(k=>k.id==='check')||{}).checklist||[];
+const MODS=COLS.filter(c=>TOPIC_ID[c.title]).map(c=>({id:TOPIC_ID[c.title],title:c.title,sub:c.sub,
+  learn:c.cards.filter(k=>k.kind==='learn'),
+  tasks:[...c.cards.filter(k=>k.kind!=='learn'),...(GENS[c.title]||[])]}));
+const TASKS=MODS.flatMap(m=>m.tasks);
+const isAuto=p=>p.t!=='text';
+const counts=m=>({done:m.tasks.filter(t=>S.prog[t.id]).length,tot:m.tasks.length});
+
+/* ---------- Aufgaben-Karten ---------- */
+let RID=0;
+function partHTML(p,i,uid){
+  const n=uid+'-'+i;let c='';
+  if(p.t==='mc') c=`<div class="mcg" data-i="${i}">${p.opts.map((o,j)=>`<label><input type="radio" name="${n}" value="${j}"><span>${j+1}&nbsp; ${o}</span></label>`).join('')}</div>`;
+  if(p.t==='match') c=`<div class="tw"><table class="tbl mt-tbl"><tbody>${p.items.map((it,j)=>`<tr><td>${it[0]}</td><td><select class="msel" data-i="${i}" data-j="${j}" aria-label="Zuordnung ${j+1}"><option value="">–</option>${p.opts.map((o,m)=>`<option value="${m}">${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
+  if(p.t==='num') c=`<div class="inrow"><input class="nin" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Ergebnis"></div>`;
+  if(p.t==='ratio') c=`<div class="inrow"><input class="nin r" data-i="${i}" data-k="a" inputmode="numeric" aria-label="a" placeholder="a"> : <input class="nin r" data-i="${i}" data-k="b" inputmode="numeric" aria-label="n" placeholder="n"></div>`;
+  if(p.t==='text') c=`<textarea aria-label="Deine Antwort" placeholder="Deine Antwort (optional) …"></textarea>`;
+  return `<div class="qp"><div class="q">${p.q}</div>${c}</div>`;
+}
+function solHTML(spec,parts){
+  const seen=new Set();
+  return '<b>Lösung</b>'+parts.map(p=>{const x=p.t==='text'?p.sol:(p.ex||'');if(!x||seen.has(x))return '';seen.add(x);return `<div class="sp">${parts.length>1&&!spec.solOnce?`<i>${p.q}</i><br>`:''}${x}</div>`}).join('');
+}
+function checkParts(card,parts){
+  let ok=0,tot=0;
+  parts.forEach((p,i)=>{
+    if(p.t==='mc'){tot++;const g=card.querySelector(`.mcg[data-i="${i}"]`),c=g.querySelector('input:checked'),r=!!c&&+c.value===p.a;g.classList.toggle('ok',r);g.classList.toggle('bad',!r);if(r)ok++}
+    if(p.t==='match'){p.items.forEach((it,j)=>{tot++;const s=card.querySelector(`select[data-i="${i}"][data-j="${j}"]`),r=s.value!==''&&+s.value===it[1];s.classList.toggle('ok',r);s.classList.toggle('bad',!r);if(r)ok++})}
+    if(p.t==='num'){tot++;const inp=card.querySelector(`input[data-i="${i}"]`),v=parseNum(inp.value),r=!isNaN(v)&&Math.abs(v-p.a)<=p.tol+1e-9;inp.classList.toggle('ok',r);inp.classList.toggle('bad',!r);if(r)ok++}
+    if(p.t==='ratio'){tot++;const A=card.querySelector(`input[data-i="${i}"][data-k="a"]`),B=card.querySelector(`input[data-i="${i}"][data-k="b"]`),a=parseNum(A.value),b=parseNum(B.value),r=!isNaN(a)&&!isNaN(b)&&b>0&&Math.abs(a*p.a[1]-b*p.a[0])<1e-9;[A,B].forEach(x=>{x.classList.toggle('ok',r);x.classList.toggle('bad',!r)});if(r)ok++}
+  });
+  return {ok,tot,perfect:ok===tot};
+}
+function badgeText(def){if(S.prog[def.id])return '✔ gelöst';if(def.gen)return 'Zufallsaufgabe';return {exam:'Musterbuch',game:'Spiel'}[def.kind]||'Aufgabe'}
+function buildTask(def,opts={}){
+  const exam=!!opts.exam,uid='t'+(++RID);
+  const card=h(`<section class="task" id="task-${def.id}${exam?'-x':''}"><header><b></b><span class="badge"></span></header><div class="tb"></div><div class="fb" role="status" aria-live="polite"></div><div class="sol hide"></div><footer></footer></section>`);
+  const tb=card.querySelector('.tb'),fb=card.querySelector('.fb'),sol=card.querySelector('.sol'),foot=card.querySelector('footer'),badge=card.querySelector('.badge');
+  let spec,parts;
+  const setBadge=()=>{badge.textContent=exam?(def.gen?'Zufallsaufgabe':'Aufgabe'):badgeText(def);badge.classList.toggle('done',!exam&&!!S.prog[def.id]);badge.classList.toggle('mb',def.kind==='exam'&&!S.prog[def.id])};
+  const render=()=>{
+    spec=def.gen?def.gen():def; parts=(spec.parts||[]).filter(p=>!exam||isAuto(p));
+    card.querySelector('header b').textContent=(opts.idx?`Aufgabe ${opts.idx}: `:'')+def.title; setBadge();
+    tb.innerHTML=(def.src&&!exam?`<p class="src">Quelle: ${def.src}</p>`:'')+(spec.situation?`<div class="situ">${spec.situation}</div>`:'')+parts.map((p,i)=>partHTML(p,i,uid)).join('');
+    sol.innerHTML=solHTML(spec,parts); sol.classList.add('hide'); fb.innerHTML='';
+  };
+  if(def.game){ renderGame(def,card,tb,foot,setBadge); return card; }
+  render();
+  card._check=()=>checkParts(card,parts);
+  card._showSol=()=>sol.classList.remove('hide');
+  if(exam){foot.remove();return card}
+  const hasAuto=()=>parts.some(isAuto);
+  const b1=h('<button class="pri" type="button">Prüfen</button>'),b2=h('<button type="button">Lösung zeigen</button>'),b4=h('<button type="button" hidden>Hatte ich drauf ✓</button>');
+  b1.onclick=()=>{
+    const r=checkParts(card,parts); const st=S.stat[def.id]||(S.stat[def.id]={a:0,w:0}); st.a++; if(!r.perfect)st.w++;
+    const cls=r.perfect?'good':(r.ok>0?'part':'nope');
+    fb.innerHTML=`<div class="res ${cls}">${r.perfect?'✔ Alles richtig!':`${r.ok} von ${r.tot} Angaben richtig.`}</div>`;
+    if(r.perfect){S.prog[def.id]=1;sol.classList.remove('hide')}
+    save();setBadge();updateNav();
+  };
+  b2.onclick=()=>{sol.classList.toggle('hide');if(!hasAuto()&&!S.prog[def.id])b4.hidden=sol.classList.contains('hide')};
+  b4.onclick=()=>{S.prog[def.id]=1;save();setBadge();updateNav();b4.hidden=true;fb.innerHTML='<div class="res good">✔ Als gelöst markiert.</div>'};
+  if(hasAuto()) foot.append(b1,b2); else {b2.textContent='Musterlösung zeigen';b2.classList.add('pri');foot.append(b2,b4)}
+  if(def.gen){const b3=h('<button type="button">↻ Neue Aufgabe</button>');b3.onclick=render;foot.append(b3)}
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.nin')){e.preventDefault();b1.click()}});
+  return card;
+}
+
+/* ---------- Spiele ---------- */
+function renderGame(def,card,tb,foot,setBadge){
+  foot.remove();
+  const done=()=>{const d=def.game==='ws'?WORDS.every(w=>S.ws[w]):def.deck.every((_,i)=>S.fl[def.id+'-'+i]);if(d&&!S.prog[def.id]){S.prog[def.id]=1;save();updateNav()}if(!d&&S.prog[def.id]){delete S.prog[def.id];save();updateNav()}setBadge()};
+  card.querySelector('header b').textContent=def.title;
+  if(def.game==='ws'){
+    let sel=null;
+    tb.innerHTML=`<p class="src">Quelle: ${def.src}</p><p>Tippe auf den <b>ersten</b> und dann auf den <b>letzten</b> Buchstaben eines Begriffs: waagerecht, senkrecht, diagonal, auch rückwärts. Versteckt sind ${WORDS.length} Begriffe aus allen vier Themen.</p>
+     <div class="wsw"><div class="ws">${GRID.map((row,r)=>row.map((ch,c)=>`<button type="button" data-r="${r}" data-c="${c}" aria-label="${ch}, Zeile ${r+1}, Spalte ${c+1}">${ch}</button>`).join('')).join('')}</div></div>
+     <div class="wsfb" role="status"></div><div class="found"></div>
+     <div class="inrow"><button type="button" data-a="show">Alle Begriffe anzeigen</button><button type="button" data-a="reset">Rätsel zurücksetzen</button></div>`;
+    const ws=tb.querySelector('.ws'),fbx=tb.querySelector('.wsfb');
+    const paint=all=>{ws.querySelectorAll('button').forEach(b=>b.classList.remove('f','sel'));WORDS.forEach(w=>{if(S.ws[w])wsFind(w).forEach(([r,c])=>ws.querySelector(`[data-r="${r}"][data-c="${c}"]`).classList.add('f'))});if(sel)ws.querySelector(`[data-r="${sel[0]}"][data-c="${sel[1]}"]`).classList.add('sel');const f=WORDS.filter(w=>S.ws[w]);tb.querySelector('.found').innerHTML=`<b>${f.length} von ${WORDS.length} gefunden</b>`+WORDS.filter(w=>S.ws[w]||all).map(w=>`<span class="${S.ws[w]?'':'miss'}">${w}</span>`).join('');done()};
+    ws.onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;
+      if(!sel){sel=[r,c];fbx.textContent='';paint();return}
+      const line=wsLine(sel[0],sel[1],r,c);sel=null;
+      if(line&&line.length>1){const w=line.map(([y,x])=>GRID[y][x]).join(''),rw=[...w].reverse().join(''),hit=WORDS.find(x=>x===w||x===rw);
+        if(hit){fbx.className='wsfb good';fbx.textContent=S.ws[hit]?hit+' hattest du schon.':'Gefunden: '+hit;S.ws[hit]=1;save()}else{fbx.className='wsfb bad';fbx.textContent=w+' ist keiner der gesuchten Begriffe.'}}
+      else{fbx.className='wsfb bad';fbx.textContent='Nur gerade Linien: waagerecht, senkrecht oder diagonal.'}
+      paint()};
+    tb.querySelector('[data-a="show"]').onclick=()=>paint(true);
+    tb.querySelector('[data-a="reset"]').onclick=()=>{WORDS.forEach(w=>delete S.ws[w]);save();sel=null;paint()};
+    paint();
+  } else {
+    let idx=0,back=false;
+    const open=()=>def.deck.map((_,i)=>i).filter(i=>!S.fl[def.id+'-'+i]);
+    const next=()=>{const o=open();back=false;idx=o.find(i=>i>idx)??o[0]??0};
+    const draw=()=>{const o=open();
+      if(!o.length){tb.innerHTML=`<p class="src">Quelle: ${def.src}</p><div class="flash"><div class="term">Alle ${def.deck.length} Karten gewusst ✔</div></div><button type="button" data-a="restart">Stapel neu starten</button>`;tb.querySelector('[data-a="restart"]').onclick=()=>{def.deck.forEach((_,i)=>delete S.fl[def.id+'-'+i]);save();idx=0;draw()};done();return}
+      if(!o.includes(idx))idx=o[0];const [t,d]=def.deck[idx];
+      tb.innerHTML=`<p class="src">Quelle: ${def.src}</p><p>${o.length} von ${def.deck.length} Karten offen. Erst selbst erklären, dann umdrehen.</p>
+       <div class="flash">${back?`<small>${t}</small><div>${d}</div>`:`<small>Begriff</small><div class="term">${t}</div>`}</div>
+       <div class="inrow">${back?'<button class="pri" type="button" data-a="ok">Wusste ich ✓</button><button type="button" data-a="no">Nochmal üben</button>':'<button class="pri" type="button" data-a="flip">Umdrehen</button>'}</div>`;
+      const q=s=>tb.querySelector(`[data-a="${s}"]`);
+      if(q('flip'))q('flip').onclick=()=>{back=true;draw()};
+      if(q('ok'))q('ok').onclick=()=>{S.fl[def.id+'-'+idx]=1;save();next();draw()};
+      if(q('no'))q('no').onclick=()=>{next();draw()};
+      done()};
+    draw();
+  }
+}
+function wsLine(r1,c1,r2,c2){const dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),n=Math.max(Math.abs(r2-r1),Math.abs(c2-c1));if(!(r1===r2||c1===c2||Math.abs(r2-r1)===Math.abs(c2-c1)))return null;const cells=[];for(let k=0;k<=n;k++)cells.push([r1+dr*k,c1+dc*k]);return cells}
+function wsFind(w){const D=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];for(let r=0;r<GRID.length;r++)for(let c=0;c<GRID[0].length;c++)for(const[dr,dc]of D){let ok=true;for(let k=0;k<w.length;k++){const rr=r+dr*k,cc=c+dc*k;if(!GRID[rr]||GRID[rr][cc]!==w[k]){ok=false;break}}if(ok)return[...w].map((_,k)=>[r+dr*k,c+dc*k])}return[]}
+
+/* ---------- Seiten ---------- */
+const PAGES=[{id:'start',nav:'Überblick'},{id:'fort',nav:'Fortschritt'},...MODS.map(m=>({id:m.id,nav:NAVNAME[m.title]||m.title,mod:m})),{id:'mix',nav:'Mini-Klassenarbeit'},{id:'merk',nav:'Merkblatt'}];
+function initNav(){
+  const nav=document.getElementById('nav');
+  nav.innerHTML=`<a class="brand" href="#start" aria-label="Zum Überblick"><img src="${LOGO}" alt="Sparbank AG"></a><div class="ttl">KA Bernauer<small>Klassenarbeit · 09.12.2026</small></div>`+
+    PAGES.map(p=>`<a href="#${p.id}" data-id="${p.id}"><span>${p.nav}</span><span class="pg"></span></a>`).join('');
+  updateNav();
+}
+function updateNav(){
+  document.querySelectorAll('nav.side a[data-id]').forEach(a=>{const p=PAGES.find(x=>x.id===a.dataset.id);if(p.mod){const c=counts(p.mod);a.querySelector('.pg').textContent=c.done+'/'+c.tot}});
+  const hp=document.getElementById('hdr-prog');if(hp)hp.innerHTML=progHTML();
+}
+function progHTML(){const d=TASKS.filter(t=>S.prog[t.id]).length;return `<b>${d} von ${TASKS.length}</b> Aufgaben gelöst<div class="bar" style="margin-top:6px"><i style="width:${TASKS.length?d/TASKS.length*100:0}%"></i></div>`}
+const hero=(t,s,logo)=>h(`<div class="hero"><div><h2>${t}</h2><p>${s||''}</p></div>${logo?`<img class="hero-logo" src="${LOGO}" alt="Sparbank AG">`:''}</div>`);
+const sec=t=>h(`<div class="sec">${t}</div>`);
+let mixTimer=null;
+function show(){
+  const id=(location.hash||'#start').slice(1),page=PAGES.find(p=>p.id===id)||PAGES[0],main=document.getElementById('main');
+  clearInterval(mixTimer); main.innerHTML='';
+  document.querySelectorAll('nav.side a[data-id]').forEach(a=>{const on=a.dataset.id===page.id;a.classList.toggle('act',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const act=document.querySelector('nav.side a.act');if(act&&window.matchMedia('(max-width:900px)').matches)act.scrollIntoView({block:'nearest',inline:'center'});
+  ({start:pStart,fort:pFort,mix:pMix,merk:pMerk}[page.id]||pMod)(main,page.mod);
+  window.scrollTo(0,0);
+}
+function pMod(main,m){
+  main.appendChild(hero(m.title,m.sub));
+  if(m.learn.length){main.appendChild(sec('Lernen &amp; Merken'));m.learn.forEach((k,i)=>main.appendChild(h(`<div class="card"><h3>${i+1} · ${k.title}</h3>${k.src?`<p class="src">Quelle: ${k.src}</p>`:''}${k.body}</div>`)))}
+  main.appendChild(sec(m.id==='spiele'?'Spielen &amp; Wiederholen':'Aufgaben zum Üben'));
+  m.tasks.forEach(t=>main.appendChild(buildTask(t)));
+}
+function pStart(main){
+  main.appendChild(hero('Grundrechte · Globalisierung · Migration · Wiedervereinigung','Vorbereitung auf die Klassenarbeit bei Herrn Bernauer am 09.12.2026',true));
+  main.appendChild(h(`<div class="card"><p>Diese Seite bereitet dich auf die Klassenarbeit bei <b>Herrn Bernauer</b> vor. Jedes Thema hat einen Lernteil mit den Inhalten der fünf Arbeitsblätter und Übungsaufgaben mit sofortiger Rückmeldung. Dazu kommen Zufallsaufgaben, die bei jedem Klick auf „↻ Neue Aufgabe“ neu gemischt werden.</p><div id="hdr-prog" style="margin-top:12px">${progHTML()}</div><p style="margin-top:12px"><a href="#fort"><b>→ Zum Fortschrittsplan</b></a> (was ist geschafft, was fehlt noch?)</p></div>`));
+  main.appendChild(sec('Themen der Klassenarbeit'));
+  const g=h('<div class="grid2"></div>');
+  MODS.forEach(m=>{const c=counts(m);g.appendChild(h(`<a class="card tile" href="#${m.id}"><h3>${m.title}</h3><p>${m.sub}</p><div class="bar" style="margin:10px 0 6px"><i style="width:${c.tot?c.done/c.tot*100:0}%"></i></div><span class="muted" style="font-size:14px">${c.done} von ${c.tot} Aufgaben gelöst</span></a>`))});
+  main.appendChild(g);
+  main.appendChild(h(`<div class="card" style="margin-top:16px"><h3>So arbeitest du am besten</h3><ol><li>Lernteil lesen und die Merke-Kästen einprägen.</li><li>Zuordnungs- und Auswahlaufgaben selbst lösen, dann „Prüfen“.</li><li>Bei Textaufgaben erst selbst eine Antwort schreiben, dann die Musterlösung vergleichen und abhaken. In der Klassenarbeit kommen solche Fragen genauso vor.</li><li>Zufallsaufgaben mehrmals mit „↻ Neue Aufgabe“ wiederholen.</li><li>Zum Schluss eine Mini-Klassenarbeit schreiben und den Fortschrittsplan ansehen.</li></ol><p class="muted" style="font-size:14px">Dein Stand wird in diesem Browser gespeichert.</p></div>`));
+}
+function pFort(main){
+  main.appendChild(hero('Mein Fortschrittsplan','Was ist geschafft, was sollte noch geübt werden?'));
+  const d=TASKS.filter(t=>S.prog[t.id]).length,att=Object.values(S.stat).reduce((s,x)=>s+x.a,0),pc=TASKS.length?Math.round(d/TASKS.length*100):0;
+  main.appendChild(h(`<div class="card"><div class="kpis"><div class="kpi">Gelöste Aufgaben<b>${d} von ${TASKS.length}</b></div><div class="kpi">Gesamtfortschritt<b>${pc} %</b></div><div class="kpi">Prüfversuche<b>${att}</b></div></div><div class="bar big"><i style="width:${pc}%"></i></div><p class="muted" style="font-size:14px">Eine Aufgabe zählt als gelöst, sobald sie einmal vollständig richtig geprüft wurde. Textaufgaben hakst du nach der Musterlösung selbst ab. Der Stand wird in diesem Browser gespeichert.</p></div>`));
+  main.appendChild(sec('Stand je Thema'));
+  const st=c=>c.done===0?'<span class="pill st0">nicht begonnen</span>':c.done<c.tot?'<span class="pill st1">angefangen</span>':'<span class="pill st2">fertig</span>';
+  main.appendChild(h(`<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>Thema</th><th>Gelöst</th><th>Fortschritt</th><th>Status</th></tr></thead><tbody>${MODS.map(m=>{const c=counts(m);return `<tr><td><a href="#${m.id}">${m.title}</a></td><td class="num">${c.done} / ${c.tot}</td><td style="min-width:120px"><div class="bar" style="margin-top:8px"><i style="width:${c.tot?c.done/c.tot*100:0}%"></i></div></td><td>${st(c)}</td></tr>`}).join('')}</tbody></table></div></div>`));
+  main.appendChild(sec('Das solltest du als Nächstes üben'));
+  const hard=TASKS.filter(t=>!S.prog[t.id]&&S.stat[t.id]&&S.stat[t.id].w>=2);
+  const notStarted=MODS.filter(m=>counts(m).done===0),started=MODS.filter(m=>{const c=counts(m);return c.done>0&&c.done<c.tot});
+  const li=(m)=>`<li><a href="#${m.id}">${m.title}</a> – ${counts(m).tot-counts(m).done} Aufgaben offen</li>`;
+  let html='';
+  if(hard.length) html+=`<h4>Mehrmals falsch geprüft</h4><ul>${hard.map(t=>{const m=MODS.find(x=>x.tasks.includes(t));return `<li><a href="#${m.id}">${t.title}</a> (${m.title}, ${S.stat[t.id].w}× falsch)</li>`}).join('')}</ul>`;
+  if(started.length) html+=`<h4>Angefangen</h4><ul>${started.map(li).join('')}</ul>`;
+  if(notStarted.length) html+=`<h4>Noch nicht angefasst</h4><ul>${notStarted.map(li).join('')}</ul>`;
+  if(!html) html='<p><b>Alles gelöst!</b> Wiederhole zur Sicherheit die Zufallsaufgaben mit „↻ Neue Aufgabe“ und schreib eine Mini-Klassenarbeit.</p>';
+  main.appendChild(h(`<div class="card">${html}</div>`));
+  main.appendChild(sec('Klausur-Check'));
+  main.appendChild(h(`<div class="card"><p>Hake ab, was du sicher kannst.</p>${CHECKLIST.map((t,i)=>`<label class="check"><input type="checkbox" data-c="${i}" ${S.chk[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>`));
+  main.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{S.chk[c.dataset.c]=c.checked?1:0;save()});
+  const rb=h('<div class="card"><button type="button" id="resetBtn">Fortschritt zurücksetzen</button> <span class="muted" style="font-size:14px" id="resetHint"></span></div>');
+  let armed=false;rb.querySelector('#resetBtn').onclick=e=>{if(!armed){armed=true;e.target.textContent='Ja, wirklich alles löschen';rb.querySelector('#resetHint').textContent='Löscht gelöste Aufgaben, Versuche, Rätsel und Karteikarten in diesem Browser.';return}S={prog:{},stat:{},chk:{},ws:{},fl:{}};save();updateNav();show()};
+  main.appendChild(rb);
+}
+function pMix(main){
+  main.appendChild(hero('Mini-Klassenarbeit','Gemischte Aufgaben aus allen Themen · mit Auswertung'));
+  const box=h(`<div class="card"><p>Du bekommst zufällig ausgewählte Aufgaben aus allen Themen, teils neu gemischt. Bearbeite alles ohne Unterlagen und klick dann auf „Auswerten“. Textaufgaben sind hier nicht dabei.</p><div class="mix-top"><label for="mx-n">Anzahl Aufgaben<select id="mx-n"><option>6</option><option selected>8</option><option>10</option></select></label><button class="pri" type="button" id="mx-go">Mini-Klassenarbeit starten</button><span class="score" id="mx-t" style="font-size:16px"></span></div></div>`);
+  const area=h('<div></div>');main.append(box,area);
+  box.querySelector('#mx-go').onclick=()=>{
+    area.innerHTML='';clearInterval(mixTimer);
+    const n=+box.querySelector('#mx-n').value;
+    const pool=MODS.map(m=>m.tasks.filter(t=>!t.game&&(t.gen||(t.parts||[]).some(isAuto)))).filter(a=>a.length);
+    let sel=shuffle(pool.map(a=>pick(a)));
+    const rest=shuffle(pool.flat().filter(t=>!sel.includes(t)));
+    while(sel.length<n&&rest.length)sel.push(rest.pop());
+    sel=shuffle(sel.slice(0,n));
+    const cards=sel.map((d,i)=>{const c=buildTask(d,{exam:true,idx:i+1});area.appendChild(c);return c});
+    const bar=h('<div class="card"><button class="pri" type="button" id="mx-ev">Auswerten</button><div id="mx-res" class="score" style="margin-top:10px" role="status"></div></div>');
+    area.appendChild(bar);const t0=Date.now();
+    mixTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);box.querySelector('#mx-t').textContent=`⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000);
+    bar.querySelector('#mx-ev').onclick=()=>{
+      clearInterval(mixTimer);let ok=0,tot=0;cards.forEach(c=>{const r=c._check();ok+=r.ok;tot+=r.tot;c._showSol()});
+      const p=tot?100*ok/tot:0,note=Math.max(1,Math.min(6,Math.round((6-5*p/100)*10)/10));
+      bar.querySelector('#mx-res').innerHTML=`${ok} von ${tot} Punkten (${p.toFixed(0)} %) · Note ${note.toFixed(1).replace('.',',')}<div style="font-size:13px;font-weight:400;color:var(--muted)">Linearer Notenschlüssel: 100 % = 1,0 · 50 % = 3,5 · 0 % = 6,0. Die Lösungen stehen jetzt unter jeder Aufgabe.</div>`;
+      bar.scrollIntoView({block:'center'});
+    };
+  };
+}
+function pMerk(main){
+  main.appendChild(hero('Merkblatt zum Ausdrucken','Alles Wichtige auf einen Blick'));
+  main.appendChild(h(`<div><div class="card"><h3>Grundrechte</h3><ul><li>Stehen am Anfang des Grundgesetzes. Schützen den Einzelnen vor dem Staat und verpflichten den Staat zum Schutz. Bei Verletzung: Verfassungsbeschwerde beim Bundesverfassungsgericht.</li><li>Die 12 vom Blatt: Menschenwürde (unantastbar) · Allgemeine Handlungsfreiheit · Leben und körperliche Unversehrtheit · Gleichheit vor dem Gesetz · Religionsfreiheit · Meinungsfreiheit · Versammlungsfreiheit · Vereinigungsfreiheit · Brief-, Post- und Fernmeldegeheimnis · Unversehrtheit der Wohnung · Eigentum · Asyl.</li><li>Keine Grundrechte (Ablenker): intakte Umwelt (nur Staatsziel), Erholung und Entfaltung, Gesundheitsvorsorge, sichere häusliche Umgebung, digitale Dienste, Kommunikationsnetze.</li><li>Beispiele: Folter → Menschenwürde · Kleidung → Handlungsfreiheit · Terrorgefahr → Leben · Zeitung → Meinung · Gewerkschaft → Vereinigung · Demo → Versammlung · Gebet → Religion · Geld → Eigentum · Kamera in der Wohnung → Wohnung · Briefe → Briefgeheimnis · Verfolgung → Asyl · Frauen/Männer → Gleichheit.</li></ul></div>
+  <div class="card"><h3>Globalisierung</h3><ul><li>Definition: zunehmende weltweite Verflechtung in Wirtschaft, Politik, Umwelt und Kultur.</li><li>Ursachen: Transport (Containerschiff, Flugzeug) und Kommunikation (Internet) werden schnell und billig, Zölle fallen, Osteuropa und China öffnen sich, Firmen suchen billige Standorte.</li><li>Jeans: Kasachstan (Baumwolle) → Türkei (Garn) → Taiwan (Stoff) → Polen (Indigo) → Tunesien (Färben) → Bulgarien (Veredeln) → China (Nähen) → Frankreich (Stone-washed) → Deutschland (Label). Folgen: CO₂ und Wasserverbrauch, Hungerlöhne, billige Preise, „Made in Germany“ täuscht.</li><li>Vorteile: technischer Fortschritt, Produktvielfalt, neue Arbeitsplätze, kultureller Austausch, Wachstum, sinkende Preise, Kommunikation.</li><li>Nachteile: Umweltschäden, Ausbeutung (Kinderarbeit), Menschenrechtsverletzungen, Druck auf lokale Firmen, Kriminalität, Jobverlust, Kluft Arm–Reich.</li></ul></div>
+  <div class="card"><h3>Migration</h3><ul><li>Migration = dauerhafte Verlegung des Wohnortes, über Grenzen oder innerhalb eines Landes.</li><li>Emigration = Auswanderung · Immigration = Einwanderung · Binnenmigration = innerhalb eines Landes · Remigration = Rückkehr · Flucht = erzwungen · Asyl = Schutz für Verfolgte · Integration = Eingliederung.</li><li>Push-Faktoren (Herkunftsland, „weg von“): Krieg, Verfolgung, Armut, Arbeitslosigkeit, Klimawandel, Naturkatastrophen, Diskriminierung.</li><li>Pull-Faktoren (Zielland, „hin zu“): Frieden, Sicherheit, Arbeitsplätze, höhere Löhne, Demokratie, Bildung, Gesundheitsversorgung, Familie.</li></ul></div>
+  <div class="card"><h3>Wiedervereinigung</h3><ul><li>7.5.1989 Wahlbetrug · Sommer 1989 Massenflucht · ab Sept. Montagsdemos.</li><li>7.10.1989 40 Jahre DDR, Gorbatschow fordert Reformen · 18.10. Honecker tritt zurück (Krenz).</li><li>9.11.1989 Mauerfall (Schabowskis Fehler: „ab sofort“).</li><li>28.11.1989 Kohls Zehn-Punkte-Programm (Frankreich, GB, UdSSR nicht eingeweiht).</li><li>10.2.1990 Kohl bei Gorbatschow: Ja zur Einheit, Streit um die NATO.</li><li>18.3.1990 freie Volkskammerwahl: Allianz für Deutschland 48,1 %.</li><li>1.7.1990 Währungs-, Wirtschafts- und Sozialunion (D-Mark, Marktwirtschaft, Sozialversicherung, Treuhand).</li><li>12.9.1990 2+4-Vertrag (BRD, DDR + UdSSR, USA, GB, F): Grenzen endgültig, keine ABC-Waffen, max. 370.000 Soldaten, NATO erlaubt.</li><li>3.10.1990 Einigungsvertrag: Grundgesetz gilt in ganz Deutschland, Berlin Hauptstadt.</li></ul></div></div>`));
+}
+window.addEventListener('hashchange',show);
+initNav();show();
+</script>
+
+</body>
+</html>
