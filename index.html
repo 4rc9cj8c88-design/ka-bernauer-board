@@ -54,7 +54,8 @@ code{font-family:var(--mono);font-size:.92em}
 .box{border-left:5px solid #7fb1e6;background:#eef5fd;border-radius:8px;padding:10px 14px;margin:12px 0}
 .box.merke{border-left-color:var(--brand);background:var(--brand-soft)}
 .situ{background:#eef5fd;border-radius:8px;padding:10px 14px;margin:8px 0 12px}
-.situ b:first-child{display:block;color:var(--navy);margin-bottom:2px}
+.situ summary{cursor:pointer;color:var(--brand)}.situ details li{margin:4px 0}
+.situ>b:first-child{display:block;color:var(--navy);margin-bottom:2px}
 .formula{font-family:var(--mono);background:var(--brand-soft);padding:6px 10px;border-radius:8px;margin:6px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px;width:fit-content;max-width:100%}
 .tw{overflow-x:auto;margin:8px 0}
 .tbl{border-collapse:collapse;width:100%;font-size:15px}
@@ -394,6 +395,7 @@ const COLS=[
   parts:[tx('Definiere den Begriff „Globalisierung“. Gehe dabei auch auf die Ursachen und die verschiedenen Bereiche ein.',
    `Globalisierung ist die <b>zunehmende weltweite Verflechtung</b> von Staaten, Unternehmen und Menschen. Sie betrifft die Bereiche <b>Wirtschaft</b> (Welthandel, Arbeitsteilung, Konzerne), <b>Politik</b> (Zusammenarbeit in UNO, EU, WTO), <b>Umwelt</b> (Klimawandel, grenzüberschreitende Verschmutzung) und <b>Kultur</b> (Musik, Essen, Sprache, Reisen).<br><b>Ursachen:</b> technischer Fortschritt bei Transport und Kommunikation (Containerschiff, Flugzeug, Internet), sinkende Transportkosten, Abbau von Zöllen und Handelsschranken, Öffnung Osteuropas und Chinas, Unternehmen suchen günstige Produktionsstandorte und neue Absatzmärkte.`)]},
  {id:'gl-ue2',kind:'ex',title:'Die Stationen der Jeans',src:'Eigene Übung zu Globalisierung neu.pdf, S. 2, Aufgabe 2',
+  situation:`<b>Woher kommt das?</b>Die Stationen stehen im Text „Die lange Reise einer Jeans“ auf dem Blatt Globalisierung neu.pdf, S. 2 (oben auf dieser Seite auch in der Lernkarte 3). In der Klassenarbeit sollst du die Folgen dieser Reise erläutern, dafür musst du die Stationen grob kennen.<details style="margin-top:8px"><summary><b>Originaltext vom Blatt anzeigen</b> (erst ohne versuchen)</summary><p style="margin-top:8px">Jeanshosen sind Weltenbummler. Bis sie in deutschen Regalen liegen, haben sie in der Regel eine sehr lange Reise hinter sich. Denn die Baumwolle wächst nur in warmen Ländern, verarbeitet wird sie hingegen dort, wo die Arbeitskräfte am billigsten sind und gekauft werden Jeans in den reichen Industrieländern.</p><ul><li><b>Kasachstan:</b> Hier wächst die Baumwolle in großen Plantagen. Sie wird von Hand oder mit der Maschine geerntet und anschließend in die Türkei versandt.</li><li><b>Türkei:</b> Hier wird die Baumwolle in Spinnereien zu Garn gesponnen.</li><li><b>Taiwan:</b> Aus diesem Baumwollgarn wird in den Webereien der Jeansstoff hergestellt.</li><li><b>Polen:</b> Hier wird die chemische Indigofarbe (blau) zum Einfärben des Jeansstoffes produziert.</li><li><b>Tunesien:</b> Hier werden das Garn aus der Türkei und der Jeansstoff aus Taiwan mit der Indigofarbe aus Polen eingefärbt.</li><li><b>Bulgarien:</b> Jetzt wird der fertige Jeansstoff veredelt, d. h. weich und knitterarm gemacht.</li><li><b>China:</b> Hier wird die Jeans zusammengenäht, mit Knöpfen und Nieten aus Italien und Futterstoff aus der Schweiz.</li><li><b>Frankreich:</b> Jetzt bekommt die Jeans den letzten Schliff. Sie wird gewaschen, z. B. mit Bimsstein aus Griechenland, wodurch sie den „Stone-washed-Effekt“ erhält.</li><li><b>Deutschland:</b> Hier wird das Firmen-Label in die Jeans eingenäht und sie erhält den Aufdruck „Made in Germany“!</li></ul></details>`,
   parts:[mx('Was passiert in welchem Land?',['Baumwolle anbauen und ernten','Baumwolle zu Garn spinnen','Jeansstoff weben','Indigofarbe herstellen','Stoff einfärben','Stoff veredeln (weich, knitterarm)','Jeans zusammennähen','Waschen mit Bimsstein („Stone-washed“)','Label einnähen, „Made in Germany“'],
    [['Kasachstan',0],['Türkei',1],['Taiwan',2],['Polen',3],['Tunesien',4],['Bulgarien',5],['China',6],['Frankreich',7],['Deutschland',8]])]},
  {id:'gl-ue3',kind:'ex',title:'Folgen der Reise einer Jeans',src:'Globalisierung neu.pdf, S. 2, Aufgabe 2',
@@ -498,8 +500,10 @@ const COLS=[
    ['Siegermächte','Die vier Sieger des Zweiten Weltkriegs: Sowjetunion, USA, Großbritannien, Frankreich']])},
 
  {id:'wv-ue1',kind:'ex',title:'Zeitleiste: Wann war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  situation:'<b>Woher kommt das?</b>Die Daten sind die Überschriften der neun Abschnitte im Text Wiedervereinigung Meilensteine.pdf, S. 1–4. Drei Daten (7. Mai, 18. Oktober 1989) stehen im Fließtext. Alles zusammen findest du oben in der Lernkarte 1.',
   parts:[mx('Ordne jedem Ereignis das richtige Datum zu.',WV.map(x=>x[0]),[3,7,0,5,9,2,6,1,8,4].map(i=>[WV[i][1],i]))]},
  {id:'wv-ue2',kind:'ex',title:'Wer war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  situation:'<b>Woher kommt das?</b>Alle Personen kommen im Text Wiedervereinigung Meilensteine.pdf, S. 1–4 vor. Ihre Rollen stehen oben in der Lernkarte 2.',
   parts:[mx('Ordne jeder Person ihre Rolle zu.',['Sowjetischer Partei- und Staatschef','SED-Generalsekretär bis Oktober 1989','Nachfolger Honeckers','Verkündete versehentlich die sofortige Reisefreiheit','Bundeskanzler mit Zehn-Punkte-Programm','US-Präsident','Regierungschef nach der freien Volkskammerwahl'],
    [['Helmut Kohl',4],['Günter Schabowski',3],['Michail Gorbatschow',0],['Lothar de Maizière',6],['Erich Honecker',1],['George H. W. Bush',5],['Egon Krenz',2]])]},
  {id:'wv-ue3',kind:'ex',title:'Fragen zum Text: 1 bis 3',src:'Wiedervereinigung Meilensteine.pdf, S. 5, Fragen 1–3',

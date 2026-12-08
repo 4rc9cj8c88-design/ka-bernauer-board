@@ -16,6 +16,7 @@ App steht: 4 Themen + Begriffe & Spiele, 29 Aufgaben (davon 3 Zufallsaufgaben), 
 - [ ] Aufgabe 2 vom Grundrechte-Blatt fehlt in den Unterlagen (Teil 1 hat Aufgabe 1, Teil 2 Aufgaben 3 und 4) – ergänzen, falls Miko das Blatt nachreicht
 
 ## ✔️ Erledigt
+- 08.12.2026 – Hinweis „Woher kommt das?“ bei eigenen Zuordnungsaufgaben (Jeans-Stationen mit aufklappbarem Originaltext vom Blatt, Zeitleiste, Personen) (Miko: wusste bei der Jeans-Aufgabe nicht, woher sie kommt)
 - 08.12.2026 – GitHub-Repo angelegt, GitHub Pages eingeschaltet
 - 08.12.2026 – App gebaut aus den 5 Blättern (Grundrechte Teil 1+2, Globalisierung, Migration, Wiedervereinigung), Grundgerüst aus der KA-Wertpapiere-App übernommen
 
@@ -24,7 +25,7 @@ App steht: 4 Themen + Begriffe & Spiele, 29 Aufgaben (davon 3 Zufallsaufgaben), 
 - 08.12.2026 – Repo öffentlich unter 4rc9cj8c88-design wie bei der Wertpapiere-App (Miko: „hoste es wieder auf github wie das andere“), weil Pages im kostenlosen Tarif nur öffentlich geht. Seite hat noindex.
 - 08.12.2026 – Artikelnummern des Grundgesetzes werden nicht abgefragt (stehen nicht auf den Blättern; analog zur Entscheidung „keine Paragrafen“ bei Brecht).
 - 08.12.2026 – Grundrechte Aufgabe 1: Lösung = 6 echte Grundrechte (Menschenwürde, Meinungs-, Religionsfreiheit, Unversehrtheit der Wohnung, Eigentum, Asyl), die anderen 6 sind Ablenker. Aufgabe 3: jedes der 12 Rechte genau einmal, daher Folter → Menschenwürde.
-- 08.12.2026 – Eigene Übungen und Zufallsaufgaben sind in der Quelle als „Eigene Übung zu …“ gekennzeichnet.
+- 08.12.2026 – Eigene Übungen und Zufallsaufgaben sind in der Quelle als „Eigene Übung zu …“ gekennzeichnet. Wo eine Übung Wissen aus dem Text abfragt, steht darüber ein Kasten „Woher kommt das?“ mit Fundstelle (Blatt + Lernkarte), bei Bedarf mit aufklappbarem Originaltext.
 
 ## ❓ Offene Fragen an Miko
 
