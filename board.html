@@ -247,15 +247,27 @@ function genPP(){
   return {situation:'<b>Ausgangslage</b>Push-Faktoren drücken Menschen aus ihrem Herkunftsland weg. Pull-Faktoren ziehen sie in ein Zielland.',
    parts:[mx('Push- oder Pull-Faktor?',PP,shuffle([...push,...pull]),'Push = Gründe im Herkunftsland (weg von). Pull = Anreize im Zielland (hin zu).')]};
 }
-function genWV(){
-  const sel=shuffle(WV).slice(0,5),opts=WV.map(x=>x[0]);
-  return {situation:'<b>Ausgangslage</b>Wann war das? Bei jedem Klick auf „↻ Neue Aufgabe“ kommen andere Ereignisse.',
-   parts:[mx('Ordne jedem Ereignis das Datum zu.',opts,sel.map(e=>[e[1],opts.indexOf(e[0])]))]};
+const WV_CE=[
+ ['Bei der Kommunalwahl im Mai 1989 wird Wahlbetrug aufgedeckt.','Jeden Monat gibt es Proteste gegen den Wahlbetrug und die Staatsführung'],
+ ['Schabowski sagt, die neue Reiseregelung gelte ab sofort.','Massen strömen zu den Grenzübergängen, die Mauer wird geöffnet'],
+ ['Kohl stellt sein Zehn-Punkte-Programm vor, ohne Frankreich, Großbritannien und die Sowjetunion einzuweihen.','Diese Staaten reagieren zunächst ablehnend'],
+ ['Die Sowjetunion lehnt ein vereintes Deutschland in der NATO ab.','Die NATO-Frage bleibt beim Treffen von Kohl und Gorbatschow ungeklärt'],
+ ['Die Währungsunion kommt schnell, mit einem Umtausch von 1 : 1.','Die ostdeutsche Wirtschaft ist überfordert, die Arbeitslosigkeit steigt stark'],
+ ['Die vier Siegermächte geben im Zwei-plus-Vier-Vertrag ihre Rechte ab.','Das vereinte Deutschland erhält die volle Souveränität und darf in der NATO bleiben'],
+ ['Die DDR verweigert Reformen, während Polen und Ungarn sich öffnen.','Der Unmut wächst, immer mehr Menschen fliehen über Ungarn und die Botschaften'],
+ ['Die SPD will eine langsamere Wiedervereinigung.','Sie verliert bei der Volkskammerwahl massiv Stimmen'],
+ ['Ohne schnelle Währungsunion hätte die Massenabwanderung nach Westen angehalten.','Viele sehen zur raschen Währungsunion keine Alternative'],
+ ['Der Einigungsvertrag tritt am 3. Oktober 1990 in Kraft.','Das Grundgesetz gilt auch auf dem Gebiet der früheren DDR'],
+ ['Die Treuhandanstalt saniert, privatisiert oder schließt die volkseigenen Betriebe.','Viele Betriebe schließen, viele Menschen im Osten verlieren ihre Arbeit']];
+function genCE(){
+  const sel=shuffle(WV_CE.map((x,i)=>i)).slice(0,5).sort((a,b)=>a-b);
+  return {situation:'<b>Ausgangslage</b>Welche Folge hatte das? Bei jedem Klick auf „↻ Neue Aufgabe“ kommen andere Ereignisse.',
+   parts:[mx('Ordne jeder Ursache die passende Folge zu.',sel.map(i=>WV_CE[i][1]),sel.map((i,k)=>[WV_CE[i][0],k]))]};
 }
 const GENS={
   'Grundrechte':[{id:'gen-gr',kind:'ex',src:'Eigene Zufallsaufgabe zu Die Grundrechte Teil 2.pdf, Aufgabe 3',title:'Welches Grundrecht ist betroffen?',gen:genGR}],
   'Migration':[{id:'gen-pp',kind:'ex',src:'Eigene Zufallsaufgabe zu Migration und ihre Ursachen neu.pdf, S. 2, Aufgabe 3',title:'Push oder Pull?',gen:genPP}],
-  'Wiedervereinigung':[{id:'gen-wv',kind:'ex',src:'Eigene Zufallsaufgabe zu Wiedervereinigung Meilensteine.pdf, S. 1–4',title:'Wann war das?',gen:genWV}]
+  'Wiedervereinigung':[{id:'gen-ce',kind:'ex',src:'Eigene Zufallsaufgabe zu Wiedervereinigung Meilensteine.pdf, S. 1–4',title:'Was war die Folge?',gen:genCE}]
 };
 
 /* ---------- Inhalte ---------- */
@@ -263,14 +275,14 @@ const COLS=[
 {title:'Start',sub:'',cards:[
  {id:'check',kind:'learn',title:'Klausur-Check',checklist:[
   'Die wichtigsten Grundrechte nennen und von erfundenen „Rechten“ unterscheiden',
-  'Beispiele dem passenden Grundrecht zuordnen',
+  'Beispiele und Fälle dem passenden Grundrecht zuordnen und das begründen',
   'Drei Grundrechte auswählen, die mir am wichtigsten sind, und begründen',
   'Globalisierung definieren, mit Ursachen und Bereichen (Wirtschaft, Politik, Umwelt, Kultur)',
-  'Die Folgen der Reise einer Jeans erläutern',
-  'Vor- und Nachteile der Globalisierung erläutern und Beispiele nennen',
+  'Die Folgen der Reise einer Jeans erläutern und auf ein anderes Produkt übertragen',
+  'Vor- und Nachteile der Globalisierung erläutern und ein eigenes Urteil begründen',
   'Migration und die Begriffe aus dem Wortfeld definieren',
-  'Push- und Pull-Faktoren erklären und Gründe für Migration zuordnen',
-  'Die Meilensteine der Wiedervereinigung 1989/90 mit Datum kennen',
+  'Push- und Pull-Faktoren erklären und aus einem Fall herausarbeiten',
+  'Den Weg zur Wiedervereinigung in der richtigen Reihenfolge darstellen und Ursachen und Folgen erklären',
   'Die neun Fragen zum Text „Meilensteine auf dem Weg zur Wiedervereinigung“ beantworten']}
 ]},
 
@@ -322,14 +334,18 @@ const COLS=[
     ['Meinungsfreiheit','Ohne sie gibt es keine Demokratie: Man könnte die Regierung nicht kritisieren, und die Presse könnte Missstände nicht aufdecken.'],
     ['Gleichheit vor dem Gesetz','Niemand darf wegen Geschlecht, Herkunft oder Glauben benachteiligt werden. Das ist die Voraussetzung für ein faires Zusammenleben.']])+
    `<p>Tipp für die Klassenarbeit: Begründe jedes Recht mit <b>was es schützt</b> und <b>was ohne es passieren würde</b>, am besten mit einem Beispiel.</p>`)]},
+ {id:'gr-fall',kind:'ex',title:'Fallbeispiele: Welches Grundrecht ist betroffen?',src:'Eigene Übung zu Die Grundrechte Teil 2.pdf, Aufgabe 3 (Anwendung auf Fälle)',
+  situation:'<b>So fragt die Klassenarbeit oft</b>Ein kurzer Fall, dazu: „Nennen Sie das betroffene Grundrecht und begründen Sie Ihre Entscheidung.“ Schreib zu jedem Fall zwei, drei Sätze.',
+  parts:[
+   tx('Fall 1: Die Polizei will die Wohnung von Herrn K. durchsuchen, weil ein Nachbar behauptet, er verkaufe Drogen. Einen richterlichen Beschluss hat sie nicht.','<b>Unversehrtheit (Unverletzlichkeit) der Wohnung.</b> Die eigene Wohnung ist besonders geschützt. Eine Durchsuchung braucht grundsätzlich eine richterliche Anordnung. Ein bloßer Verdacht des Nachbarn reicht dafür nicht.'),
+   tx('Fall 2: Lena (19) schreibt in ihrem Blog einen kritischen Artikel über den Bürgermeister. Der Bürgermeister will, dass die Stadt den Blog sperren lässt.','<b>Meinungsfreiheit</b> (dazu gehört die Pressefreiheit). Lena darf ihre Meinung frei äußern und verbreiten, auch Kritik an Politikern. Die Grenze wäre erst eine Beleidigung oder falsche Tatsachenbehauptung. Eine Sperre nur wegen Kritik wäre nicht zulässig.'),
+   tx('Fall 3: Eine Gemeinde will Frauen am Wochenende den Zutritt zum städtischen Schwimmbad verbieten.','<b>Gleichheit vor dem Gesetz.</b> Männer und Frauen sind gleichberechtigt. Niemand darf vom Staat wegen seines Geschlechts benachteiligt werden. Das Verbot wäre nicht zulässig.')]},
  {id:'gr-ue5',kind:'ex',title:'Grundwissen Grundrechte',src:'Eigene Übung zu Die Grundrechte Teil 1.pdf und Teil 2.pdf',
   parts:[
    mc('Wo stehen die Grundrechte?',['Im Grundgesetz, gleich am Anfang','Im Bürgerlichen Gesetzbuch','In der Charta der Vereinten Nationen','In der Schulordnung'],0),
    mc('Wovor schützen die Grundrechte in erster Linie?',['Vor Eingriffen des Staates in die Freiheit des Einzelnen','Vor Konkurrenz durch andere Unternehmen','Vor steigenden Preisen','Vor schlechten Noten'],0),
    mc('Welches Grundrecht gilt als „unantastbar“ und steht an erster Stelle?',['Meinungsfreiheit','Menschenwürde','Recht auf Eigentum','Versammlungsfreiheit'],1),
-   mc('Welches „Recht“ ist KEIN Grundrecht im Grundgesetz?',['Religionsfreiheit','Recht auf Zugang zu digitalen Diensten','Recht auf Asyl','Brief-, Post- und Fernmeldegeheimnis'],1),
-   mc('Wie muss eine Versammlung nach dem Grundgesetz sein?',['Friedlich und ohne Waffen','Vom Bürgermeister erlaubt','Mindestens 100 Personen groß','Nur am Wochenende'],0),
-   mc('Wohin kann man sich wenden, wenn der Staat die eigenen Grundrechte verletzt?',['An das Bundesverfassungsgericht (Verfassungsbeschwerde)','An den Bundespräsidenten','An die Schulleitung','An die Vereinten Nationen'],0)]}
+   mc('Welches „Recht“ ist KEIN Grundrecht im Grundgesetz?',['Religionsfreiheit','Recht auf Zugang zu digitalen Diensten','Recht auf Asyl','Brief-, Post- und Fernmeldegeheimnis'],1)]},
 ]},
 
 /* ===================== GLOBALISIERUNG ===================== */
@@ -386,16 +402,25 @@ const COLS=[
  {id:'gl-ue1',kind:'ex',title:'Globalisierung definieren',src:'Globalisierung neu.pdf, S. 1, Aufgabe 1',
   parts:[tx('Definiere den Begriff „Globalisierung“. Gehe dabei auch auf die Ursachen und die verschiedenen Bereiche ein.',
    `Globalisierung ist die <b>zunehmende weltweite Verflechtung</b> von Staaten, Unternehmen und Menschen. Sie betrifft die Bereiche <b>Wirtschaft</b> (Welthandel, Arbeitsteilung, Konzerne), <b>Politik</b> (Zusammenarbeit in UNO, EU, WTO), <b>Umwelt</b> (Klimawandel, grenzüberschreitende Verschmutzung) und <b>Kultur</b> (Musik, Essen, Sprache, Reisen).<br><b>Ursachen:</b> technischer Fortschritt bei Transport und Kommunikation (Containerschiff, Flugzeug, Internet), sinkende Transportkosten, Abbau von Zöllen und Handelsschranken, Öffnung Osteuropas und Chinas, Unternehmen suchen günstige Produktionsstandorte und neue Absatzmärkte.`)]},
- {id:'gl-ue2',kind:'ex',title:'Die Stationen der Jeans',src:'Eigene Übung zu Globalisierung neu.pdf, S. 2, Aufgabe 2',
-  situation:`<b>Woher kommt das?</b>Die Stationen stehen im Text „Die lange Reise einer Jeans“ auf dem Blatt Globalisierung neu.pdf, S. 2 (oben auf dieser Seite auch in der Lernkarte 3). In der Klassenarbeit sollst du die Folgen dieser Reise erläutern, dafür musst du die Stationen grob kennen.<details style="margin-top:8px"><summary><b>Originaltext vom Blatt anzeigen</b> (erst ohne versuchen)</summary><p style="margin-top:8px">Jeanshosen sind Weltenbummler. Bis sie in deutschen Regalen liegen, haben sie in der Regel eine sehr lange Reise hinter sich. Denn die Baumwolle wächst nur in warmen Ländern, verarbeitet wird sie hingegen dort, wo die Arbeitskräfte am billigsten sind und gekauft werden Jeans in den reichen Industrieländern.</p><ul><li><b>Kasachstan:</b> Hier wächst die Baumwolle in großen Plantagen. Sie wird von Hand oder mit der Maschine geerntet und anschließend in die Türkei versandt.</li><li><b>Türkei:</b> Hier wird die Baumwolle in Spinnereien zu Garn gesponnen.</li><li><b>Taiwan:</b> Aus diesem Baumwollgarn wird in den Webereien der Jeansstoff hergestellt.</li><li><b>Polen:</b> Hier wird die chemische Indigofarbe (blau) zum Einfärben des Jeansstoffes produziert.</li><li><b>Tunesien:</b> Hier werden das Garn aus der Türkei und der Jeansstoff aus Taiwan mit der Indigofarbe aus Polen eingefärbt.</li><li><b>Bulgarien:</b> Jetzt wird der fertige Jeansstoff veredelt, d. h. weich und knitterarm gemacht.</li><li><b>China:</b> Hier wird die Jeans zusammengenäht, mit Knöpfen und Nieten aus Italien und Futterstoff aus der Schweiz.</li><li><b>Frankreich:</b> Jetzt bekommt die Jeans den letzten Schliff. Sie wird gewaschen, z. B. mit Bimsstein aus Griechenland, wodurch sie den „Stone-washed-Effekt“ erhält.</li><li><b>Deutschland:</b> Hier wird das Firmen-Label in die Jeans eingenäht und sie erhält den Aufdruck „Made in Germany“!</li></ul></details>`,
-  parts:[mx('Was passiert in welchem Land?',['Baumwolle anbauen und ernten','Baumwolle zu Garn spinnen','Jeansstoff weben','Indigofarbe herstellen','Stoff einfärben','Stoff veredeln (weich, knitterarm)','Jeans zusammennähen','Waschen mit Bimsstein („Stone-washed“)','Label einnähen, „Made in Germany“'],
-   [['Kasachstan',0],['Türkei',1],['Taiwan',2],['Polen',3],['Tunesien',4],['Bulgarien',5],['China',6],['Frankreich',7],['Deutschland',8]])]},
+ {id:'gl-ue2',kind:'ex',title:'Warum reist die Jeans um die Welt?',src:'Eigene Übung zu Globalisierung neu.pdf, S. 2, Aufgabe 2',
+  situation:`<b>Woher kommt das?</b>Aus dem Text „Die lange Reise einer Jeans“ (Globalisierung neu.pdf, S. 2). In der Klassenarbeit geht es nicht darum, welches Land was macht, sondern <b>warum</b> die Jeans so weit reist und <b>welche Folgen</b> das hat.<details style="margin-top:8px"><summary><b>Originaltext vom Blatt anzeigen</b> (erst ohne versuchen)</summary><p style="margin-top:8px">Jeanshosen sind Weltenbummler. Bis sie in deutschen Regalen liegen, haben sie in der Regel eine sehr lange Reise hinter sich. Denn die Baumwolle wächst nur in warmen Ländern, verarbeitet wird sie hingegen dort, wo die Arbeitskräfte am billigsten sind und gekauft werden Jeans in den reichen Industrieländern.</p><ul><li><b>Kasachstan:</b> Hier wächst die Baumwolle in großen Plantagen. Sie wird von Hand oder mit der Maschine geerntet und anschließend in die Türkei versandt.</li><li><b>Türkei:</b> Hier wird die Baumwolle in Spinnereien zu Garn gesponnen.</li><li><b>Taiwan:</b> Aus diesem Baumwollgarn wird in den Webereien der Jeansstoff hergestellt.</li><li><b>Polen:</b> Hier wird die chemische Indigofarbe (blau) zum Einfärben des Jeansstoffes produziert.</li><li><b>Tunesien:</b> Hier werden das Garn aus der Türkei und der Jeansstoff aus Taiwan mit der Indigofarbe aus Polen eingefärbt.</li><li><b>Bulgarien:</b> Jetzt wird der fertige Jeansstoff veredelt, d. h. weich und knitterarm gemacht.</li><li><b>China:</b> Hier wird die Jeans zusammengenäht, mit Knöpfen und Nieten aus Italien und Futterstoff aus der Schweiz.</li><li><b>Frankreich:</b> Jetzt bekommt die Jeans den letzten Schliff. Sie wird gewaschen, z. B. mit Bimsstein aus Griechenland, wodurch sie den „Stone-washed-Effekt“ erhält.</li><li><b>Deutschland:</b> Hier wird das Firmen-Label in die Jeans eingenäht und sie erhält den Aufdruck „Made in Germany“!</li></ul></details>`,
+  parts:[
+   mc('Warum kommt die Baumwolle aus Kasachstan?',['Baumwolle wächst nur in warmen Ländern','Kasachstan hat die meisten Fabriken','Dort wird die Jeans verkauft','Weil die Baumwolle dort am teuersten ist'],0),
+   mc('Warum wird die Jeans in China zusammengenäht?',['Dort sind die Arbeitskräfte billig','Dort wächst die Baumwolle','Dort wird die Jeans hauptsächlich gekauft','Weil es dort keine Transportkosten gibt'],0),
+   mc('Wo werden die Jeans vor allem gekauft?',['In den reichen Industrieländern','In Kasachstan','In Tunesien','In den Ländern, in denen genäht wird'],0),
+   mc('Warum ist der Aufdruck „Made in Germany“ irreführend?',['In Deutschland wird nur das Label eingenäht','Die Jeans wird in Deutschland genäht','Die Baumwolle kommt aus Deutschland','Deutschland stellt die Farbe her'],0),
+   mc('Wofür ist die Reise der Jeans ein Beispiel?',['Internationale Arbeitsteilung','Binnenmigration','Planwirtschaft','Selbstversorgung'],0)]},
  {id:'gl-ue3',kind:'ex',title:'Folgen der Reise einer Jeans',src:'Globalisierung neu.pdf, S. 2, Aufgabe 2',
   parts:[tx('Erläutere die Folgen der geschilderten Reise einer Jeans.',
    `<ul><li><b>Umwelt:</b> sehr lange Transportwege (zehntausende Kilometer) → hoher CO₂-Ausstoß und Energieverbrauch; Baumwollanbau verbraucht viel Wasser und Pestizide; Chemikalien beim Färben und Stone-washed belasten Gewässer und die Gesundheit der Arbeiter.</li>
    <li><b>Soziales:</b> Produktion in Billiglohnländern → niedrige Löhne, lange Arbeitszeiten, schlechter Arbeitsschutz, teilweise Kinderarbeit.</li>
    <li><b>Wirtschaft:</b> Arbeitsplätze in vielen Ländern, niedrige Preise für Verbraucher in Industrieländern; der größte Teil des Gewinns bleibt aber bei Marke und Handel. Abhängigkeit von langen, störanfälligen Lieferketten.</li>
    <li><b>Verbraucher:</b> Herkunft nicht nachvollziehbar, „Made in Germany“ ist irreführend.</li></ul>`)]},
+ {id:'gl-tr',kind:'ex',title:'Transfer: Die Reise eines Smartphones',src:'Eigene Übung zu Globalisierung neu.pdf, S. 2, Aufgabe 2 (gleiche Aufgabe mit neuem Material)',
+  situation:'<b>Material</b>Die Rohstoffe für ein Smartphone kommen aus vielen Ländern, zum Beispiel Kobalt für den Akku aus dem Kongo und Lithium aus Chile. Die Chips werden in Taiwan und Südkorea hergestellt. Zusammengebaut wird das Gerät in China. Entwickelt und gestaltet wird es in den USA. Verkauft wird es auf der ganzen Welt, auch in Deutschland.<br><span class="muted" style="font-size:14px">Lehrkräfte geben gern ein neues Beispiel, damit man zeigt, dass man das Prinzip verstanden hat.</span>',
+  parts:[
+   tx('a) Erklären Sie, warum das Smartphone ein Beispiel für Globalisierung ist.','Viele Länder sind an einem einzigen Produkt beteiligt (<b>internationale Arbeitsteilung</b>): Jeder Schritt findet dort statt, wo er am günstigsten ist oder wo es die Rohstoffe und das Wissen gibt. Möglich ist das durch billige Transporte, moderne Kommunikation und den Abbau von Handelsschranken. Verkauft wird weltweit.'),
+   tx('b) Erläutern Sie zwei mögliche Folgen.','Zwei davon reichen, jeweils mit Erklärung:<ul><li><b>Umwelt:</b> lange Transportwege → CO₂; Rohstoffabbau zerstört Landschaften und verschmutzt Wasser.</li><li><b>Arbeitsbedingungen:</b> niedrige Löhne, teils Kinderarbeit beim Kobaltabbau im Kongo.</li><li><b>Verbraucher:</b> Smartphones sind für viele erschwinglich und überall verfügbar.</li><li><b>Abhängigkeit:</b> Fällt ein Land aus (z. B. Chipmangel), stockt die Produktion weltweit.</li><li><b>Arbeitsplätze</b> entstehen in vielen Ländern; die großen Gewinne bleiben aber oft bei den Konzernen in reichen Ländern.</li></ul>')]},
  {id:'gl-ue4',kind:'ex',title:'Vor- oder Nachteil?',src:'Eigene Übung zu Globalisierung neu.pdf, S. 3, Aufgabe 3',
   parts:[mx('Welcher Vorteil passt zum Beispiel?',['Technischer Fortschritt','Produktvielfalt','Neue Arbeitsplätze','Kultureller Austausch','Wirtschaftliches Wachstum','Sinkende Preise','Kommunikation'],
    [['Ein neuer Impfstoff wird in wenigen Monaten weltweit eingesetzt.',0],['Im Winter gibt es im Supermarkt Erdbeeren aus Spanien und Mangos aus Peru.',1],['Ein deutscher Maschinenbauer bekommt Aufträge aus Asien und stellt 50 Leute ein.',2],['Du machst ein Auslandsjahr in Kanada und lernst dort Freunde aus aller Welt kennen.',3],['Ein Land steigert durch Exporte seinen Wohlstand.',4],['Ein T-Shirt kostet nur noch 5 €.',5],['Du telefonierst kostenlos per Video mit deiner Cousine in Australien.',6]]),
@@ -410,7 +435,11 @@ const COLS=[
    <li><b>Sinkende Preise (Vorteil):</b> Weil Firmen dort produzieren, wo es am günstigsten ist, und weltweit konkurrieren, werden Produkte billiger, z. B. Kleidung.</li>
    <li><b>Ausbeutung billiger Arbeitskräfte (Nachteil):</b> Die niedrigen Preise entstehen oft durch Hungerlöhne und schlechte Arbeitsbedingungen, z. B. in Textilfabriken in Asien.</li>
    <li><b>Umweltschäden (Nachteil):</b> Lange Transportwege mit Schiffen und Flugzeugen erhöhen den CO₂-Ausstoß und verstärken den Klimawandel.</li></ul>
-   Aufbau: Vorteil/Nachteil nennen → erklären, <b>warum</b> er durch Globalisierung entsteht → konkretes Beispiel.`)]}
+   Aufbau: Vorteil/Nachteil nennen → erklären, <b>warum</b> er durch Globalisierung entsteht → konkretes Beispiel.`)]},
+ {id:'gl-urt',kind:'ex',title:'Beurteilen: Chance oder Risiko?',src:'Eigene Übung zu Globalisierung neu.pdf, S. 3, Aufgabe 3',
+  situation:'<b>Typische Abschlussfrage</b>„Beurteilen“ heißt: Argumente für beide Seiten abwägen und am Ende ein eigenes, begründetes Urteil fällen. Es gibt kein richtig oder falsch, bewertet wird die Begründung.',
+  parts:[tx('Beurteilen Sie, ob die Globalisierung für die Menschen in Deutschland eher Vorteile oder eher Nachteile bringt.',
+   `So könnte eine gute Antwort aufgebaut sein:<ul><li><b>Pro (Vorteile):</b> Deutschland ist ein Exportland, viele Arbeitsplätze hängen am Welthandel; große Produktvielfalt und niedrige Preise; kultureller Austausch, Reisen, Kommunikation.</li><li><b>Contra (Nachteile):</b> Arbeitsplätze gehen verloren, wenn Firmen ins Ausland verlagern; kleine Händler geraten unter Druck; Abhängigkeit von Lieferketten; Umweltschäden durch Transporte.</li><li><b>Eigenes Urteil:</b> z. B. „Insgesamt überwiegen für Deutschland die Vorteile, weil … Allerdings müssen …“ (z. B. faire Arbeitsbedingungen und Umweltschutz in den Lieferketten).</li></ul>`)]},
 ]},
 
 /* ===================== MIGRATION ===================== */
@@ -454,15 +483,24 @@ const COLS=[
     `Zum Beispiel: Krieg, politische Verfolgung, Armut, Arbeitslosigkeit, Naturkatastrophen und Klimawandel, Diskriminierung (alles Push); Sicherheit, Arbeitsplätze, höhere Löhne, Demokratie und Freiheit, Bildung, Familie im Zielland (alles Pull).`),
    mx('b) Markiere die Gründe als Push- oder Pull-Faktoren.',PP,
    [['Krieg im Heimatland',0],['Freie Arbeitsplätze',1],['Politische Verfolgung',0],['Höhere Löhne',1],['Armut und Hunger',0],['Familie lebt bereits dort',1],['Arbeitslosigkeit',0],['Gute Bildungsmöglichkeiten',1],['Dürre durch den Klimawandel',0],['Demokratie und Meinungsfreiheit',1],['Diskriminierung wegen der Religion',0],['Frieden und Sicherheit',1]])]},
+ {id:'mi-fall',kind:'ex',title:'Fallbeispiele: Push- und Pull-Faktoren herausarbeiten',src:'Eigene Übung zu Migration und ihre Ursachen neu.pdf, S. 1–2, Aufgaben 2 und 3',
+  situation:'<b>Fall 1: Ahmad (24)</b>In seiner Heimatstadt in Syrien wird seit Jahren gekämpft. Nachdem er an einer Demonstration gegen die Regierung teilgenommen hatte, wurde er verhaftet. Sein Bruder lebt bereits in Stuttgart. In Deutschland kann Ahmad Asyl beantragen und in Sicherheit leben.<br><br><b>Fall 2: Maria (31)</b>Maria arbeitet als Krankenschwester in Manila auf den Philippinen und verdient sehr wenig. Ihre Familie ist auf zusätzliches Geld angewiesen. Deutsche Kliniken suchen dringend Pflegekräfte. In Deutschland bekommt sie ein deutlich höheres Gehalt und kann sich weiterbilden.',
+  parts:[
+   mx('Arbeiten Sie die Push- und Pull-Faktoren heraus: Was gehört wohin?',PP,[
+    ['Ahmad: In seiner Heimatstadt wird seit Jahren gekämpft.',0],['Ahmad: Er wurde nach einer Demonstration verhaftet.',0],['Ahmad: Sein Bruder lebt bereits in Stuttgart.',1],['Ahmad: In Deutschland kann er Asyl beantragen und sicher leben.',1],
+    ['Maria: Sie verdient in Manila sehr wenig.',0],['Maria: Ihre Familie ist auf zusätzliches Geld angewiesen.',0],['Maria: Deutsche Kliniken suchen dringend Pflegekräfte.',1],['Maria: In Deutschland bekommt sie mehr Gehalt und kann sich weiterbilden.',1]],
+    'Push = Gründe im Herkunftsland (Krieg, Verfolgung, Armut). Pull = Anreize im Zielland (Sicherheit, Familie, Arbeit, Gehalt).'),
+   mc('Fall 1 (Ahmad) ist eher …',['erzwungene Migration (Flucht)','freiwillige Migration (Arbeitsmigration)'],0,'<b>Erzwungen:</b> Krieg und politische Verfolgung lassen ihm kaum eine Wahl.'),
+   mc('Fall 2 (Maria) ist eher …',['erzwungene Migration (Flucht)','freiwillige Migration (Arbeitsmigration)'],1,'<b>Freiwillig:</b> Maria entscheidet sich selbst für bessere Arbeit und mehr Geld.')]},
  {id:'mi-ue4',kind:'ex',title:'Welche Art von Migration?',src:'Eigene Übung zu Migration und ihre Ursachen neu.pdf, S. 1, Aufgabe 1',
   parts:[mx('Ordne jedem Fall die passende Art von Migration zu.',['Binnenmigration','Flucht','Remigration','Arbeitsmigration','Bildungsmigration','Umwelt-/Klimamigration'],
    [['Viele junge Menschen ziehen aus Dörfern in der Uckermark nach Berlin.',0],['Eine Familie verlässt Syrien wegen des Bürgerkriegs.',1],['Ein ehemaliger Gastarbeiter geht nach 30 Jahren in Deutschland zurück in die Türkei.',2],['Eine Pflegekraft von den Philippinen kommt für eine feste Stelle nach Deutschland.',3],['Ein Student aus Indien geht für sein Studium nach Deutschland.',4],['Bauern verlassen ihre Insel, weil der steigende Meeresspiegel ihre Felder versalzt.',5]])]}
 ]},
 
 /* ===================== WIEDERVEREINIGUNG ===================== */
-{title:'Wiedervereinigung',sub:'Neun Meilensteine 1989/90, Personen, Fragen zum Text',cards:[
+{title:'Wiedervereinigung',sub:'Der Weg zur Einheit 1989/90: Ereignisse, Ursachen und Folgen, Fragen zum Text',cards:[
  {id:'wv-zeit',kind:'learn',title:'Die Meilensteine im Überblick',src:'Wiedervereinigung Meilensteine.pdf, S. 1–4',
-  body:tbl(['Datum','Ereignis','Das Wichtigste'],[
+  body:'<div class="box merke"><b>Daten musst du nicht auswendig können.</b> Wichtig sind die Reihenfolge, was passiert ist und warum. Die Daten helfen nur bei der Orientierung.</div>'+tbl(['Datum','Ereignis','Das Wichtigste'],[
    ['Frühjahr–Herbst 1989','Wahlbetrug, Massenflucht, Montagsdemos','Reformen in Polen, Ungarn, Sowjetunion – die DDR verweigert sie. <b>7. Mai 1989</b>: Fälschung der Kommunalwahl wird aufgedeckt. Sommer: Flucht über Ungarn/Österreich und die Botschaften in Warschau, Prag, Budapest (Juli/August über 50.000). Ab September: <b>Montagsdemonstrationen</b>.'],
    ['7. Oktober 1989','40 Jahre DDR','SED feiert mit Militärparaden. <b>Gorbatschow</b> fordert öffentlich Reformen. Proteste werden aufgelöst, Demonstranten verhaftet. <b>18. Oktober</b>: Honecker tritt zurück, Nachfolger <b>Egon Krenz</b>.'],
    ['9. November 1989','Mauerfall','<b>Schabowski</b> verkündet die neue Reiseregelung und sagt fälschlich, sie gelte <b>ab sofort</b>. Massen strömen zu den Grenzübergängen, die Grenzposten öffnen in der Nacht. Die Mauer war nach <b>28 Jahren</b> offen.'],
@@ -491,9 +529,9 @@ const COLS=[
    ['Treuhandanstalt','Sollte die volkseigenen Betriebe der DDR sanieren, privatisieren oder stilllegen'],
    ['Siegermächte','Die vier Sieger des Zweiten Weltkriegs: Sowjetunion, USA, Großbritannien, Frankreich']])},
 
- {id:'wv-ue1',kind:'ex',title:'Zeitleiste: Wann war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
-  situation:'<b>Woher kommt das?</b>Die Daten sind die Überschriften der neun Abschnitte im Text Wiedervereinigung Meilensteine.pdf, S. 1–4. Drei Daten (7. Mai, 18. Oktober 1989) stehen im Fließtext. Alles zusammen findest du oben in der Lernkarte 1.',
-  parts:[mx('Ordne jedem Ereignis das richtige Datum zu.',WV.map(x=>x[0]),[3,7,0,5,9,2,6,1,8,4].map(i=>[WV[i][1],i]))]},
+ {id:'wv-ue1',kind:'ex',title:'Ursache und Folge',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
+  situation:'<b>Darauf kommt es an</b>Daten musst du nicht auswendig können. In der Klassenarbeit fragt man eher „Warum …?“ und „Welche Folgen hatte …?“ – genau das übst du hier. Alles steht im Text Wiedervereinigung Meilensteine.pdf, S. 1–4.',
+  parts:[mx('Welche Folge gehört zu welcher Ursache?',WV_CE.slice(0,6).map(x=>x[1]),WV_CE.slice(0,6).map((x,i)=>[x[0],i]))]},
  {id:'wv-ue2',kind:'ex',title:'Wer war das?',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf, S. 1–4',
   situation:'<b>Woher kommt das?</b>Alle Personen kommen im Text Wiedervereinigung Meilensteine.pdf, S. 1–4 vor. Ihre Rollen stehen oben in der Lernkarte 2.',
   parts:[mx('Ordne jeder Person ihre Rolle zu.',['Sowjetischer Partei- und Staatschef','SED-Generalsekretär bis Oktober 1989','Nachfolger Honeckers','Verkündete versehentlich die sofortige Reisefreiheit','Bundeskanzler mit Zehn-Punkte-Programm','US-Präsident','Regierungschef nach der freien Volkskammerwahl'],
@@ -515,14 +553,18 @@ const COLS=[
    tx('9) Welche Bedingungen akzeptierte die Bundesrepublik Deutschland im 2+4-Vertrag?','<ul><li>Die <b>endgültigen Grenzen</b> werden anerkannt, Verzicht auf alle Gebietsansprüche gegenüber anderen Staaten</li><li>Verzicht auf <b>ABC-Waffen</b> (atomare, biologische, chemische)</li><li><b>Bundeswehr höchstens 370.000 Soldaten</b></li></ul>Dafür erhielt Deutschland die volle Souveränität und die freie Bündniswahl (NATO).')]},
  {id:'wv-ue6',kind:'ex',title:'Quiz zur Wiedervereinigung',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf',
   parts:[
-   mc('Wie lange stand die Berliner Mauer, als sie geöffnet wurde?',['18 Jahre','28 Jahre','40 Jahre','45 Jahre'],1),
-   mc('Wer wurde Nachfolger von Erich Honecker?',['Egon Krenz','Günter Schabowski','Hans Modrow','Lothar de Maizière'],0),
-   mc('Wer gewann die Volkskammerwahl am 18. März 1990?',['SPD','PDS','Allianz für Deutschland','Bund Freier Demokraten'],2),
+   mc('Was löste die Öffnung der Mauer unmittelbar aus?',['Schabowskis Aussage, die neue Reiseregelung gelte ab sofort','Ein Beschluss des Bundestags','Der Zwei-plus-Vier-Vertrag','Die freie Volkskammerwahl'],0),
+   mc('Wer wurde Nachfolger von Erich Honecker?',['Egon Krenz','Günter Schabowski','Helmut Kohl','Lothar de Maizière'],0),
+   mc('Wer gewann die erste freie Volkskammerwahl?',['SPD','PDS','Allianz für Deutschland','Bund Freier Demokraten'],2),
+   mc('Warum sahen Frankreich und Großbritannien die Einheit zunächst kritisch?',['Sie fürchteten ein wirtschaftlich und politisch übermächtiges Deutschland','Sie wollten die DDR selbst übernehmen','Sie lehnten die Montagsdemonstrationen ab','Sie wollten die Mauer behalten'],0),
+   mc('Warum wurde die Währungsunion so schnell eingeführt?',['Sonst hätte die Massenabwanderung nach Westdeutschland angehalten','Weil die DDR-Wirtschaft sehr stark war','Weil die Siegermächte es verlangten','Weil die Volkskammer es ablehnte'],0),
    mc('Was bewirkte der Einigungsvertrag?',['Das Grundgesetz gilt auch auf dem Gebiet der DDR','Die Verfassung der DDR gilt auch im Westen','Die DDR tritt dem Warschauer Pakt bei','Bonn bleibt Hauptstadt'],0),
    mc('Welche Aufgabe hatte die Treuhandanstalt?',['Volkseigene Betriebe sanieren, privatisieren oder stilllegen','Die Grenze bewachen','Die Volkskammerwahl organisieren','Flüchtlinge in Botschaften versorgen'],0),
-   mc('Was regelt der Zwei-plus-Vier-Vertrag NICHT?',['Die endgültigen Grenzen Deutschlands','Den Abzug der sowjetischen Truppen','Die Einführung der D-Mark in der DDR','Die freie Bündniswahl (NATO)'],2,'Die D-Mark kam mit der <b>Währungs-, Wirtschafts- und Sozialunion</b> am 1. Juli 1990.'),
-   mc('Wo wurde der Zwei-plus-Vier-Vertrag unterzeichnet?',['Berlin','Bonn','Moskau','Washington'],2),
-   mc('Wie heißt die SED nach ihrer Umbenennung?',['PDS','DSU','DA','Ost-CDU'],0)]}
+   mc('Was regelt der Zwei-plus-Vier-Vertrag NICHT?',['Die endgültigen Grenzen Deutschlands','Den Abzug der sowjetischen Truppen','Die Einführung der D-Mark in der DDR','Die freie Bündniswahl (NATO)'],2,'Die D-Mark kam mit der <b>Währungs-, Wirtschafts- und Sozialunion</b>.')]},
+ {id:'wv-dar',kind:'ex',title:'Den Weg zur Einheit darstellen',src:'Eigene Übung zu Wiedervereinigung Meilensteine.pdf',
+  situation:'<b>Typische Zusammenfassungsfrage</b>„Stellen Sie dar …“ heißt: die wichtigsten Schritte geordnet und in eigenen Worten wiedergeben. Die Reihenfolge zählt, genaue Daten nicht.',
+  parts:[tx('Stellen Sie die wichtigsten Schritte auf dem Weg zur Wiedervereinigung 1989/90 dar.',
+   `<ol><li><b>Unmut und Protest 1989:</b> Die DDR verweigert Reformen, der Wahlbetrug wird aufgedeckt, Tausende fliehen über Ungarn und die Botschaften, ab September Montagsdemonstrationen.</li><li><b>Die SED gerät unter Druck:</b> Beim 40. Jahrestag fordert Gorbatschow Reformen, Proteste werden niedergeschlagen, Honecker tritt zurück.</li><li><b>Mauerfall:</b> Schabowski verkündet versehentlich die sofortige Reisefreiheit, die Grenze wird geöffnet.</li><li><b>Kohls Zehn-Punkte-Programm:</b> Plan zur Einheit, Kritik von Frankreich, Großbritannien und der Sowjetunion.</li><li><b>Kohl bei Gorbatschow:</b> Grundsätzliches Ja zur Einheit, Streit um die NATO.</li><li><b>Freie Volkskammerwahl:</b> Die Allianz für Deutschland gewinnt, Ende der SED-Herrschaft.</li><li><b>Währungs-, Wirtschafts- und Sozialunion:</b> D-Mark, soziale Marktwirtschaft, Sozialversicherung, Treuhand.</li><li><b>Zwei-plus-Vier-Vertrag:</b> Die Siegermächte geben ihre Rechte ab, Deutschland wird souverän.</li><li><b>Einigungsvertrag, 3. Oktober 1990:</b> Das Grundgesetz gilt in ganz Deutschland.</li></ol>`)]},
 ]},
 
 /* ===================== SPIELE ===================== */
@@ -571,22 +613,72 @@ const COLS=[
   ['Push-Faktoren','Gründe im Herkunftsland, die wegdrängen: Krieg, Verfolgung, Armut, Arbeitslosigkeit, Naturkatastrophen.'],
   ['Pull-Faktoren','Anreize im Zielland, die anziehen: Sicherheit, Arbeit, höhere Löhne, Demokratie, Bildung, Familie.']]},
  {id:'g-fwv',kind:'game',title:'Karteikarten: Wiedervereinigung',src:'Eigene Karteikarten zu Wiedervereinigung Meilensteine.pdf',game:'flash',deck:[
-  ['7. Mai 1989','Wahlbetrug bei den DDR-Kommunalwahlen wird aufgedeckt.'],
-  ['Montagsdemonstrationen','Ab September 1989 jeden Montag gemeinsamer Protest der Opposition für Reformen.'],
-  ['7. Oktober 1989','40 Jahre DDR. Gorbatschow fordert Reformen, Proteste werden niedergeschlagen.'],
-  ['18. Oktober 1989','Honecker tritt zurück, Egon Krenz folgt.'],
-  ['9. November 1989','Mauerfall: Schabowski verkündet versehentlich die sofortige Reisefreiheit.'],
-  ['28. November 1989','Kohls Zehn-Punkte-Programm zur deutschen Einheit.'],
-  ['10. Februar 1990','Kohl bei Gorbatschow in Moskau: Ja zur Einheit, Streit um die NATO.'],
-  ['18. März 1990','Erste freie Volkskammerwahl. Sieger: Allianz für Deutschland (48,1 %).'],
-  ['1. Juli 1990','Währungs-, Wirtschafts- und Sozialunion: D-Mark, soziale Marktwirtschaft, Treuhand.'],
-  ['12. September 1990','Zwei-plus-Vier-Vertrag in Moskau: volle Souveränität, Grenzen endgültig, NATO erlaubt.'],
-  ['3. Oktober 1990','Einigungsvertrag: Grundgesetz gilt in ganz Deutschland, Tag der Deutschen Einheit.'],
-  ['Treuhandanstalt','Sanierte, privatisierte oder schloss die volkseigenen Betriebe der DDR.'],
-  ['Zwei plus Vier','BRD und DDR + Sowjetunion, USA, Großbritannien, Frankreich.'],
-  ['Bedingungen im 2+4-Vertrag','Grenzen endgültig, keine Gebietsansprüche, keine ABC-Waffen, Bundeswehr max. 370.000 Soldaten.']]}
+  ['Montagsdemonstrationen','Ab September 1989 protestierten Oppositionsgruppen jeden Montag gemeinsam für Reformen. Die Zahl der Teilnehmenden wuchs trotz Unterdrückung.'],
+  ['Wahlbetrug 1989','Bei den DDR-Kommunalwahlen wurde Fälschung aufgedeckt. Danach gab es regelmäßig Proteste.'],
+  ['40. Jahrestag der DDR','Die SED feierte, Gorbatschow forderte Reformen, Proteste wurden aufgelöst. Kurz danach trat Honecker zurück.'],
+  ['Mauerfall','Schabowski verkündete versehentlich, die Reisefreiheit gelte ab sofort. Massen strömten zur Grenze, die Übergänge wurden geöffnet.'],
+  ['Zehn-Punkte-Programm','Kohls Plan zur Einheit. Konflikt, weil Frankreich, Großbritannien und die Sowjetunion nicht eingeweiht waren.'],
+  ['Treffen Kohl – Gorbatschow','Gorbatschow stimmte der Einheit grundsätzlich zu. Streitpunkt: die NATO-Mitgliedschaft.'],
+  ['Freie Volkskammerwahl','Erste freie Wahl in der DDR. Sieger: Allianz für Deutschland. Ende der SED-Herrschaft.'],
+  ['Währungs-, Wirtschafts- und Sozialunion','D-Mark, soziale Marktwirtschaft, Sozialversicherung der BRD, Treuhand. Folge: hohe Arbeitslosigkeit im Osten.'],
+  ['Zwei-plus-Vier-Vertrag','BRD und DDR + Sowjetunion, USA, Großbritannien, Frankreich. Volle Souveränität, Grenzen endgültig, keine ABC-Waffen, max. 370.000 Soldaten, NATO erlaubt.'],
+  ['Einigungsvertrag','Das Grundgesetz gilt auch im Osten, Berlin wird Hauptstadt, 3. Oktober = Tag der Deutschen Einheit.'],
+  ['Treuhandanstalt','Sollte die volkseigenen Betriebe der DDR sanieren, privatisieren oder stilllegen.'],
+  ['Gorbatschow','Sowjetischer Partei- und Staatschef. Forderte Reformen in der DDR und stimmte der Einheit zu.'],
+  ['Schabowski','SED-Politbüromitglied. Sein Fehler auf der Pressekonferenz führte zum Mauerfall.'],
+  ['Helmut Kohl','Bundeskanzler (CDU). Zehn-Punkte-Programm, verhandelte mit Gorbatschow.']]}
 ]}
 ];
+
+/* ---------- Operatoren & Probe-Klassenarbeit ---------- */
+const OPS=tbl(['Operator','Was du tun sollst'],[
+ ['Nennen','Aufzählen, ohne zu erklären. Stichpunkte reichen.'],
+ ['Definieren','Einen Begriff genau und knapp bestimmen.'],
+ ['Beschreiben / Darstellen','Einen Sachverhalt geordnet und in eigenen Worten wiedergeben.'],
+ ['Herausarbeiten','Aus einem Text oder Fall gezielt die gesuchten Informationen entnehmen.'],
+ ['Erklären','Verständlich machen, warum etwas so ist (Ursachen, Zusammenhänge).'],
+ ['Erläutern','Erklären und mit Beispielen veranschaulichen.'],
+ ['Zuordnen','Beispiele oder Fälle einer Kategorie zuweisen, bei Bedarf kurz begründen.'],
+ ['Begründen','Eine Aussage oder Wahl mit Argumenten stützen.'],
+ ['Beurteilen','Pro und Contra abwägen und zu einem eigenen, begründeten Urteil kommen.']]);
+const PROBE=[
+ {t:'Grundrechte',q:'1a) Nennen Sie fünf Grundrechte aus dem Grundgesetz.',p:5,eh:'Je 1 Punkt, z. B. Menschenwürde, Meinungsfreiheit, Religionsfreiheit, Gleichheit vor dem Gesetz, Versammlungsfreiheit, Vereinigungsfreiheit, Recht auf Leben und körperliche Unversehrtheit, Allgemeine Handlungsfreiheit, Brief-, Post- und Fernmeldegeheimnis, Unversehrtheit der Wohnung, Eigentum, Asyl. <b>Kein Punkt</b> für die Ablenker vom Blatt (z. B. „Recht auf Zugang zu digitalen Diensten“).'},
+ {t:'Grundrechte',q:'1b) Ordnen Sie die Fälle jeweils einem Grundrecht zu.<br>① Eine Schülerin veröffentlicht einen kritischen Leserbrief in der Zeitung.<br>② Beschäftigte treten einer Gewerkschaft bei.<br>③ Der Staat darf Briefe nicht heimlich öffnen.<br>④ Ein Mann wird in seiner Heimat wegen seiner politischen Meinung verfolgt und bittet in Deutschland um Schutz.',p:4,eh:'Je 1 Punkt: ① Meinungsfreiheit · ② Vereinigungsfreiheit · ③ Brief-, Post- und Fernmeldegeheimnis · ④ Recht auf Asyl.'},
+ {t:'Grundrechte',q:'1c) Wählen Sie das Grundrecht, das Ihnen am wichtigsten ist, und begründen Sie Ihre Wahl.',p:3,eh:'1 Punkt für ein echtes Grundrecht, 2 Punkte für eine schlüssige Begründung: was es schützt und was ohne es passieren würde, am besten mit Beispiel. Beispiel: „Die Menschenwürde, weil sie die Grundlage aller anderen Rechte ist. Ohne sie dürfte der Staat Menschen foltern oder erniedrigen.“'},
+ {t:'Globalisierung',q:'2a) Definieren Sie den Begriff „Globalisierung“ und nennen Sie zwei Ursachen.',p:4,eh:'2 Punkte Definition: zunehmende weltweite Verflechtung von Staaten, Unternehmen und Menschen in Wirtschaft, Politik, Kultur und Umwelt.<br>2 Punkte für zwei Ursachen, z. B. billige und schnelle Transporte, Internet und moderne Kommunikation, Abbau von Zöllen und Handelsschranken, Öffnung Osteuropas und Chinas, Suche nach billigen Produktionsstandorten.'},
+ {t:'Globalisierung',q:'2b) Die Baumwolle einer Jeans wächst in Kasachstan, genäht wird die Hose in China, verkauft in Deutschland. Erläutern Sie zwei Folgen dieser „Reise einer Jeans“.',p:4,eh:'Je 2 Punkte pro erläuterter Folge (Folge nennen + erklären/Beispiel), z. B. Umweltbelastung durch lange Transportwege und Wasser-/Pestizidverbrauch; niedrige Löhne und schlechte Arbeitsbedingungen in Billiglohnländern; günstige Preise für Verbraucher; Arbeitsplätze in vielen Ländern; „Made in Germany“ ist irreführend.'},
+ {t:'Globalisierung',q:'2c) Erläutern Sie je einen Vorteil und einen Nachteil der Globalisierung an einem Beispiel.',p:4,eh:'Je 2 Punkte. Vorteil z. B. Produktvielfalt, sinkende Preise, neue Arbeitsplätze, kultureller Austausch, Kommunikation, technischer Fortschritt, Wachstum. Nachteil z. B. Umweltschäden, Ausbeutung/Kinderarbeit, Menschenrechtsverletzungen, Druck auf lokale Unternehmen, Kriminalität, Jobverlust, Kluft zwischen Arm und Reich. Ohne Beispiel nur 1 Punkt.'},
+ {t:'Migration',q:'3a) Definieren Sie den Begriff „Migration“ und erklären Sie zwei weitere Begriffe aus dem Wortfeld.',p:4,eh:'2 Punkte: dauerhafte Verlegung des Wohnortes, über Landesgrenzen oder innerhalb eines Landes.<br>Je 1 Punkt für zwei Begriffe, z. B. Emigration (Auswanderung), Immigration (Einwanderung), Binnenmigration, Flucht, Asyl, Integration.'},
+ {t:'Migration',q:'3b) Erläutern Sie, was man unter Push- und Pull-Faktoren versteht.',p:4,eh:'Je 2 Punkte. Push-Faktoren: Gründe im Herkunftsland, die Menschen wegdrängen, z. B. Krieg, Verfolgung, Armut. Pull-Faktoren: Anreize im Zielland, die Menschen anziehen, z. B. Sicherheit, Arbeit, höhere Löhne.'},
+ {t:'Migration',q:'3c) Fall: Kofi (27) aus Ghana findet trotz Ausbildung keine Arbeit. Durch Dürre sind die Ernten seiner Familie ausgefallen. Sein Cousin lebt in Hamburg und erzählt, dass dort Handwerker gesucht werden und man gut verdient. Arbeiten Sie je zwei Push- und Pull-Faktoren heraus.',p:4,eh:'Je 1 Punkt. Push: Arbeitslosigkeit trotz Ausbildung; Dürre/Ernteausfälle. Pull: Cousin lebt bereits in Hamburg; Handwerker werden gesucht; gutes Einkommen.'},
+ {t:'Wiedervereinigung',q:'4a) Erklären Sie, was man unter den Montagsdemonstrationen versteht.',p:2,eh:'Ab September 1989 protestierten verschiedene Oppositionsgruppen jeden Montag gemeinsam für grundlegende Reformen in der DDR (1 P.). Trotz Unterdrückungsversuchen der SED wuchs die Zahl der Teilnehmenden schnell (1 P.).'},
+ {t:'Wiedervereinigung',q:'4b) Erläutern Sie, welcher Fehler Günter Schabowski unterlief und welche Folgen er hatte.',p:4,eh:'Fehler (2 P.): Er verkündete auf der Pressekonferenz, die neue Reiseregelung gelte ab sofort, obwohl sie erst später gelten sollte. Folgen (2 P.): Massen strömten zu den Grenzübergängen, die Grenzposten waren überfordert und öffneten in der Nacht die Übergänge: Die Mauer fiel.'},
+ {t:'Wiedervereinigung',q:'4c) Erklären Sie, warum Helmut Kohls Zehn-Punkte-Programm zu Konflikten führte.',p:2,eh:'Frankreich, Großbritannien und die Sowjetunion waren nicht eingeweiht und reagierten ablehnend (1 P.). Viele europäische Länder fürchteten ein wirtschaftlich und politisch übermächtiges vereintes Deutschland (1 P.).'},
+ {t:'Wiedervereinigung',q:'4d) Nennen Sie die Staaten, die den Zwei-plus-Vier-Vertrag unterzeichneten, und zwei Bedingungen, die die Bundesrepublik akzeptierte.',p:4,eh:'2 Punkte Staaten: BRD und DDR + Sowjetunion, USA, Großbritannien, Frankreich. 2 Punkte Bedingungen: endgültige Grenzen / Verzicht auf Gebietsansprüche; Verzicht auf ABC-Waffen; Bundeswehr höchstens 370.000 Soldaten.'},
+ {t:'Wiedervereinigung',q:'4e) Nennen Sie zwei Inhalte des Staatsvertrags zur Währungs-, Wirtschafts- und Sozialunion.',p:2,eh:'Je 1 Punkt: soziale Marktwirtschaft; D-Mark (Umtausch 1 : 1); Übernahme der Sozialversicherung (Rente, Krankenversicherung); Treuhandanstalt; keine Personenkontrollen mehr an der innerdeutschen Grenze.'}];
+function ihkNote(pc){return pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6}
+function pProbe(main){
+  S.pr=S.pr||{a:{},p:{}};
+  const max=PROBE.reduce((s,x)=>s+x.p,0);
+  main.appendChild(hero('Probe-Klassenarbeit','So könnte die Arbeit bei Herrn Bernauer aussehen · '+max+' Punkte'));
+  main.appendChild(h(`<div class="card"><p>Schreib deine Antworten wie in der echten Arbeit, <b>ohne Unterlagen</b>. Danach klappst du bei jeder Aufgabe den <b>Erwartungshorizont</b> auf und gibst dir selbst Punkte. Unten siehst du deine Gesamtpunktzahl und eine Note.</p><p class="muted" style="font-size:14px">Das ist meine Einschätzung anhand der Arbeitsblätter, nicht die echte Arbeit. Deine Antworten werden in diesem Browser gespeichert.</p><details><summary><b>Was bedeuten die Arbeitsanweisungen (Operatoren)?</b></summary>${OPS}</details></div>`));
+  let cur='';
+  const sum=h('<div class="card"><div class="score" id="pr-sum" role="status"></div><div class="inrow" style="margin-top:10px"><button type="button" id="pr-reset">Probe-Klassenarbeit leeren</button></div></div>');
+  const upd=()=>{const got=PROBE.reduce((s,x,i)=>s+(+S.pr.p[i]||0),0),done=PROBE.filter((x,i)=>S.pr.p[i]!==undefined&&S.pr.p[i]!=='').length,pc=max?got/max*100:0;
+    sum.querySelector('#pr-sum').innerHTML=done?`${got} von ${max} Punkten (${pc.toFixed(0)} %) · Note ${ihkNote(pc)}<div style="font-size:13px;font-weight:400;color:var(--muted)">${done} von ${PROBE.length} Aufgaben bewertet. Notenschlüssel zur Orientierung: ab 92 % = 1, ab 81 % = 2, ab 67 % = 3, ab 50 % = 4, ab 30 % = 5. Herr Bernauer kann einen anderen Schlüssel nutzen.</div>`:'Noch keine Aufgabe bewertet. Erst schreiben, dann Erwartungshorizont öffnen und Punkte eintragen.'};
+  PROBE.forEach((x,i)=>{
+    if(x.t!==cur){cur=x.t;main.appendChild(sec(x.t))}
+    const c=h(`<section class="task"><header><b>${x.q.split('<br>')[0]}</b><span class="badge">${x.p} P.</span></header><div class="tb">${x.q.includes('<br>')?`<div class="situ">${x.q.split('<br>').slice(1).join('<br>')}</div>`:''}<textarea id="pr-a-${i}" aria-label="Deine Antwort" placeholder="Deine Antwort …" style="min-height:110px"></textarea></div><div class="sol hide"><b>Erwartungshorizont</b><div class="sp">${x.eh}</div><div class="inrow" style="margin-top:8px"><label for="pr-p-${i}">Meine Punkte</label><select id="pr-p-${i}"><option value="">–</option>${Array.from({length:x.p+1},(_,k)=>`<option value="${k}">${k} von ${x.p}</option>`).join('')}</select></div></div><footer><button class="pri" type="button">Erwartungshorizont zeigen</button></footer></section>`);
+    const ta=c.querySelector('textarea'),sel=c.querySelector('select'),sol=c.querySelector('.sol'),b=c.querySelector('footer button');
+    ta.value=S.pr.a[i]||'';ta.oninput=()=>{S.pr.a[i]=ta.value;save()};
+    if(S.pr.p[i]!==undefined&&S.pr.p[i]!==''){sel.value=S.pr.p[i];sol.classList.remove('hide');b.textContent='Erwartungshorizont ausblenden'}
+    sel.onchange=()=>{S.pr.p[i]=sel.value;save();upd()};
+    b.onclick=()=>{sol.classList.toggle('hide');b.textContent=sol.classList.contains('hide')?'Erwartungshorizont zeigen':'Erwartungshorizont ausblenden'};
+    main.appendChild(c);
+  });
+  main.appendChild(sum);upd();
+  let armed=false;sum.querySelector('#pr-reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Ja, alle Antworten und Punkte löschen';return}S.pr={a:{},p:{}};save();show()};
+}
 
 /* ---------- Suchsel ---------- */
 const GRID=["AMSMREMMAKSKLOVF","ZMNEGRELIGIONWMW","GUONRAHUHIFOCUPH","OTISPGNUNIEMSDGF","RNTCPCOWNIIASYLO","BEAHMGRUNDGESETZ","AGREVLCKARAIGNNO","TIGNWEINHEITWZNB","SEEWUPMHSUPLUEUI","CLTÜTIEHHCIELGAN","HRNRSEBTHCULFUCU","OSIDMNOITARGIMPM","WNAELLAFREUAMCGD","ZATRBLAKOHLLNEWI","OEGNUREISILABOLG","ZJEVDNAHUERTENKS"].map(r=>[...r]);
@@ -722,7 +814,7 @@ function wsLine(r1,c1,r2,c2){const dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),n=Mat
 function wsFind(w){const D=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];for(let r=0;r<GRID.length;r++)for(let c=0;c<GRID[0].length;c++)for(const[dr,dc]of D){let ok=true;for(let k=0;k<w.length;k++){const rr=r+dr*k,cc=c+dc*k;if(!GRID[rr]||GRID[rr][cc]!==w[k]){ok=false;break}}if(ok)return[...w].map((_,k)=>[r+dr*k,c+dc*k])}return[]}
 
 /* ---------- Seiten ---------- */
-const PAGES=[{id:'start',nav:'Überblick'},{id:'fort',nav:'Fortschritt'},...MODS.map(m=>({id:m.id,nav:NAVNAME[m.title]||m.title,mod:m})),{id:'mix',nav:'Mini-Klassenarbeit'},{id:'merk',nav:'Merkblatt'}];
+const PAGES=[{id:'start',nav:'Überblick'},{id:'fort',nav:'Fortschritt'},...MODS.map(m=>({id:m.id,nav:NAVNAME[m.title]||m.title,mod:m})),{id:'probe',nav:'Probe-Klassenarbeit'},{id:'mix',nav:'Schnelltest'},{id:'merk',nav:'Merkblatt'}];
 function initNav(){
   const nav=document.getElementById('nav');
   nav.innerHTML=`<a class="brand" href="#start" aria-label="Zum Überblick"><img src="${LOGO}" alt="Sparbank AG"></a><div class="ttl">KA Bernauer<small>Klassenarbeit · 09.12.2026</small></div>`+
@@ -742,7 +834,7 @@ function show(){
   clearInterval(mixTimer); main.innerHTML='';
   document.querySelectorAll('nav.side a[data-id]').forEach(a=>{const on=a.dataset.id===page.id;a.classList.toggle('act',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const act=document.querySelector('nav.side a.act');if(act&&window.matchMedia('(max-width:900px)').matches)act.scrollIntoView({block:'nearest',inline:'center'});
-  ({start:pStart,fort:pFort,mix:pMix,merk:pMerk}[page.id]||pMod)(main,page.mod);
+  ({start:pStart,fort:pFort,probe:pProbe,mix:pMix,merk:pMerk}[page.id]||pMod)(main,page.mod);
   window.scrollTo(0,0);
 }
 function pMod(main,m){
@@ -754,11 +846,12 @@ function pMod(main,m){
 function pStart(main){
   main.appendChild(hero('Grundrechte · Globalisierung · Migration · Wiedervereinigung','Vorbereitung auf die Klassenarbeit bei Herrn Bernauer am 09.12.2026',true));
   main.appendChild(h(`<div class="card"><p>Diese Seite bereitet dich auf die Klassenarbeit bei <b>Herrn Bernauer</b> vor. Jedes Thema hat einen Lernteil mit den Inhalten der fünf Arbeitsblätter und Übungsaufgaben mit sofortiger Rückmeldung. Dazu kommen Zufallsaufgaben, die bei jedem Klick auf „↻ Neue Aufgabe“ neu gemischt werden.</p><div id="hdr-prog" style="margin-top:12px">${progHTML()}</div><p style="margin-top:12px"><a href="#fort"><b>→ Zum Fortschrittsplan</b></a> (was ist geschafft, was fehlt noch?)</p></div>`));
+  main.appendChild(h(`<div class="card"><h3>So fragt die Klassenarbeit</h3><p>In Politik-Arbeiten kommen vor allem <b>Textaufgaben mit Arbeitsanweisungen</b> (Operatoren), oft zu einem kurzen Fall oder Text. Reine Daten oder Detailwissen werden selten abgefragt. Achte darauf, was der Operator verlangt:</p>${OPS}</div>`));
   main.appendChild(sec('Themen der Klassenarbeit'));
   const g=h('<div class="grid2"></div>');
   MODS.forEach(m=>{const c=counts(m);g.appendChild(h(`<a class="card tile" href="#${m.id}"><h3>${m.title}</h3><p>${m.sub}</p><div class="bar" style="margin:10px 0 6px"><i style="width:${c.tot?c.done/c.tot*100:0}%"></i></div><span class="muted" style="font-size:14px">${c.done} von ${c.tot} Aufgaben gelöst</span></a>`))});
   main.appendChild(g);
-  main.appendChild(h(`<div class="card" style="margin-top:16px"><h3>So arbeitest du am besten</h3><ol><li>Lernteil lesen und die Merke-Kästen einprägen.</li><li>Zuordnungs- und Auswahlaufgaben selbst lösen, dann „Prüfen“.</li><li>Bei Textaufgaben erst selbst eine Antwort schreiben, dann die Musterlösung vergleichen und abhaken. In der Klassenarbeit kommen solche Fragen genauso vor.</li><li>Zufallsaufgaben mehrmals mit „↻ Neue Aufgabe“ wiederholen.</li><li>Zum Schluss eine Mini-Klassenarbeit schreiben und den Fortschrittsplan ansehen.</li></ol><p class="muted" style="font-size:14px">Dein Stand wird in diesem Browser gespeichert.</p></div>`));
+  main.appendChild(h(`<div class="card" style="margin-top:16px"><h3>So arbeitest du am besten</h3><ol><li>Lernteil lesen und die Merke-Kästen einprägen.</li><li>Zuordnungs- und Auswahlaufgaben selbst lösen, dann „Prüfen“.</li><li>Bei Textaufgaben erst selbst eine Antwort schreiben, dann die Musterlösung vergleichen und abhaken. In der Klassenarbeit kommen solche Fragen genauso vor.</li><li>Zufallsaufgaben mehrmals mit „↻ Neue Aufgabe“ wiederholen.</li><li>Zum Schluss die <a href="#probe"><b>Probe-Klassenarbeit</b></a> ohne Unterlagen schreiben und mit dem Erwartungshorizont selbst bewerten.</li></ol><p class="muted" style="font-size:14px">Dein Stand wird in diesem Browser gespeichert.</p></div>`));
 }
 function pFort(main){
   main.appendChild(hero('Mein Fortschrittsplan','Was ist geschafft, was sollte noch geübt werden?'));
@@ -775,7 +868,7 @@ function pFort(main){
   if(hard.length) html+=`<h4>Mehrmals falsch geprüft</h4><ul>${hard.map(t=>{const m=MODS.find(x=>x.tasks.includes(t));return `<li><a href="#${m.id}">${t.title}</a> (${m.title}, ${S.stat[t.id].w}× falsch)</li>`}).join('')}</ul>`;
   if(started.length) html+=`<h4>Angefangen</h4><ul>${started.map(li).join('')}</ul>`;
   if(notStarted.length) html+=`<h4>Noch nicht angefasst</h4><ul>${notStarted.map(li).join('')}</ul>`;
-  if(!html) html='<p><b>Alles gelöst!</b> Wiederhole zur Sicherheit die Zufallsaufgaben mit „↻ Neue Aufgabe“ und schreib eine Mini-Klassenarbeit.</p>';
+  if(!html) html='<p><b>Alles gelöst!</b> Wiederhole zur Sicherheit die Zufallsaufgaben mit „↻ Neue Aufgabe“ und schreib die Probe-Klassenarbeit.</p>';
   main.appendChild(h(`<div class="card">${html}</div>`));
   main.appendChild(sec('Klausur-Check'));
   main.appendChild(h(`<div class="card"><p>Hake ab, was du sicher kannst.</p>${CHECKLIST.map((t,i)=>`<label class="check"><input type="checkbox" data-c="${i}" ${S.chk[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>`));
@@ -785,8 +878,8 @@ function pFort(main){
   main.appendChild(rb);
 }
 function pMix(main){
-  main.appendChild(hero('Mini-Klassenarbeit','Gemischte Aufgaben aus allen Themen · mit Auswertung'));
-  const box=h(`<div class="card"><p>Du bekommst zufällig ausgewählte Aufgaben aus allen Themen, teils neu gemischt. Bearbeite alles ohne Unterlagen und klick dann auf „Auswerten“. Textaufgaben sind hier nicht dabei.</p><div class="mix-top"><label for="mx-n">Anzahl Aufgaben<select id="mx-n"><option>6</option><option selected>8</option><option>10</option></select></label><button class="pri" type="button" id="mx-go">Mini-Klassenarbeit starten</button><span class="score" id="mx-t" style="font-size:16px"></span></div></div>`);
+  main.appendChild(hero('Schnelltest','Gemischte Zuordnungs- und Auswahlaufgaben aus allen Themen · automatisch ausgewertet'));
+  const box=h(`<div class="card"><p>Du bekommst zufällig ausgewählte Aufgaben aus allen Themen, teils neu gemischt. Bearbeite alles ohne Unterlagen und klick dann auf „Auswerten“. Textaufgaben sind hier nicht dabei.</p><div class="mix-top"><label for="mx-n">Anzahl Aufgaben<select id="mx-n"><option>6</option><option selected>8</option><option>10</option></select></label><button class="pri" type="button" id="mx-go">Schnelltest starten</button><span class="score" id="mx-t" style="font-size:16px"></span></div></div>`);
   const area=h('<div></div>');main.append(box,area);
   box.querySelector('#mx-go').onclick=()=>{
     area.innerHTML='';clearInterval(mixTimer);

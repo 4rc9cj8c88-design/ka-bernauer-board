@@ -5,7 +5,7 @@ Stand: 08.12.2026 · Status: 🚀 aktiv
 Lern-App im Sparbank-Stil (wie die KA-Wertpapiere-App) für die Klassenarbeit bei Herrn Bernauer am 09.12.2026: Grundrechte, Globalisierung, Migration, Wiedervereinigung. Lernkarten, interaktive Übungen aus den fünf Arbeitsblättern, Musterlösungen zu allen Textaufgaben, Suchsel und Karteikarten. Fertig, wenn alle Blätter abgedeckt sind und die App am Handy läuft.
 
 ## 📍 Stand
-App steht: 4 Themen + Begriffe & Spiele, 29 Aufgaben (davon 3 Zufallsaufgaben), Fortschrittsplan, Mini-Klassenarbeit mit Note, Merkblatt. Alle automatischen Aufgaben im Browser mit den richtigen Antworten geprüft. Läuft über GitHub Pages (öffentlich) und als privates Claude-Artifact.
+App steht: 4 Themen + Begriffe & Spiele, 34 Aufgaben (davon 3 Zufallsaufgaben) im Stil einer Berufsschul-Klassenarbeit (Operatoren, Fälle, Transfer, Beurteilen), Probe-Klassenarbeit mit 50 Punkten und Erwartungshorizont, Schnelltest, Fortschrittsplan, Merkblatt. Alle automatischen Aufgaben im Browser mit den richtigen Antworten geprüft. Läuft über GitHub Pages (öffentlich) und als privates Claude-Artifact.
 
 ## ✅ Offene Aufgaben
 ### Jetzt
@@ -16,6 +16,7 @@ App steht: 4 Themen + Begriffe & Spiele, 29 Aufgaben (davon 3 Zufallsaufgaben), 
 - [ ] Aufgabe 2 vom Grundrechte-Blatt fehlt in den Unterlagen (Teil 1 hat Aufgabe 1, Teil 2 Aufgaben 3 und 4) – ergänzen, falls Miko das Blatt nachreicht
 
 ## ✔️ Erledigt
+- 08.12.2026 – Aufgaben aus Lehrersicht überarbeitet (Miko: Aufgaben unpassend, Daten müssen nicht gekonnt werden): Datums-Zuordnung und „Wann war das?“ ersetzt durch Ursache → Folge; Jeans-Stationen ersetzt durch Verständnisfragen; neu: Grundrechte-Fälle, Smartphone-Transfer, Beurteilen-Aufgabe, Migrations-Fälle, „Weg zur Einheit darstellen“; Operatoren-Übersicht; Probe-Klassenarbeit (14 Aufgaben, 50 P., Selbstbewertung, IHK-Schlüssel zur Orientierung); Mini-Klassenarbeit heißt jetzt Schnelltest; Karteikarten Wiedervereinigung mit Ereignis statt Datum
 - 08.12.2026 – Zeilen bei Zuordnungen und Antworten bei Auswahlfragen werden bei jedem Aufbau zufällig gemischt, nie in Original-Reihenfolge (Miko: Antworten standen in der richtigen Reihenfolge untereinander)
 - 08.12.2026 – Hinweis „Woher kommt das?“ bei eigenen Zuordnungsaufgaben (Jeans-Stationen mit aufklappbarem Originaltext vom Blatt, Zeitleiste, Personen) (Miko: wusste bei der Jeans-Aufgabe nicht, woher sie kommt)
 - 08.12.2026 – GitHub-Repo angelegt, GitHub Pages eingeschaltet
@@ -29,6 +30,9 @@ App steht: 4 Themen + Begriffe & Spiele, 29 Aufgaben (davon 3 Zufallsaufgaben), 
 - 08.12.2026 – Eigene Übungen und Zufallsaufgaben sind in der Quelle als „Eigene Übung zu …“ gekennzeichnet. Wo eine Übung Wissen aus dem Text abfragt, steht darüber ein Kasten „Woher kommt das?“ mit Fundstelle (Blatt + Lernkarte), bei Bedarf mit aufklappbarem Originaltext.
 
 - 08.12.2026 – Reihenfolge von Zuordnungszeilen und Auswahlantworten wird in `partHTML` per `perm()` gemischt; die Optionen im Dropdown bleiben in fester Reihenfolge (z. B. Daten chronologisch).
+
+- 08.12.2026 – Daten zur Wiedervereinigung werden nicht abgefragt (Miko). Sie stehen nur zur Orientierung in Lernkarte und Merkblatt; geübt werden Reihenfolge, Ursachen und Folgen.
+- 08.12.2026 – Aufgaben nach Operatoren wie in einer Berufsschul-Politikarbeit (nennen, erläutern, herausarbeiten, beurteilen …). Probe-KA ist eine Einschätzung, nicht die echte Arbeit; Notenschlüssel IHK nur zur Orientierung.
 
 ## ❓ Offene Fragen an Miko
 
